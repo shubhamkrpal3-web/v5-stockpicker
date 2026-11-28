@@ -1,0 +1,498 @@
+{
+  "design 2018-2021": {
+    "NIFTY500": {
+      "cagr": 11.8,
+      "vol": 19.4,
+      "maxdd": -38.3,
+      "excess_vs_nifty500": 0.0,
+      "excess_vs_ew500": 4.7,
+      "t_monthly_excess": null,
+      "hit_rate": 0,
+      "years": 3.9
+    },
+    "EW500": {
+      "cagr": 7.1,
+      "vol": 21.3,
+      "maxdd": -56.6,
+      "excess_vs_nifty500": -4.7,
+      "excess_vs_ew500": 0.0,
+      "t_monthly_excess": -0.41,
+      "hit_rate": 50,
+      "years": 3.9
+    },
+    "V5M": {
+      "cagr": 20.1,
+      "vol": 19.3,
+      "maxdd": -40.3,
+      "excess_vs_nifty500": 8.3,
+      "excess_vs_ew500": 13.0,
+      "t_monthly_excess": 1.18,
+      "hit_rate": 57,
+      "years": 3.9
+    },
+    "MOM12": {
+      "cagr": 19.5,
+      "vol": 25.1,
+      "maxdd": -53.5,
+      "excess_vs_nifty500": 7.7,
+      "excess_vs_ew500": 12.4,
+      "t_monthly_excess": 0.91,
+      "hit_rate": 52,
+      "years": 3.9
+    },
+    "RAMOM": {
+      "cagr": 31.3,
+      "vol": 23.0,
+      "maxdd": -37.2,
+      "excess_vs_nifty500": 19.5,
+      "excess_vs_ew500": 24.2,
+      "t_monthly_excess": 2.36,
+      "hit_rate": 63,
+      "years": 3.9
+    },
+    "LOWVOL": {
+      "cagr": 10.8,
+      "vol": 13.5,
+      "maxdd": -24.5,
+      "excess_vs_nifty500": -1.0,
+      "excess_vs_ew500": 3.7,
+      "t_monthly_excess": -0.5,
+      "hit_rate": 43,
+      "years": 3.9
+    },
+    "V5M_TF": {
+      "cagr": 19.1,
+      "vol": 15.0,
+      "maxdd": -26.7,
+      "excess_vs_nifty500": 7.3,
+      "excess_vs_ew500": 12.0,
+      "t_monthly_excess": 0.71,
+      "hit_rate": 57,
+      "years": 3.9
+    },
+    "V5_SWING_REF": {
+      "cagr": 14.1,
+      "vol": 13.0,
+      "maxdd": -16.8,
+      "excess_vs_nifty500": NaN,
+      "excess_vs_ew500": NaN,
+      "t_monthly_excess": 0.06,
+      "hit_rate": 57,
+      "years": 4.0
+    }
+  },
+  "holdout 2022-2026": {
+    "NIFTY500": {
+      "cagr": 9.8,
+      "vol": 14.8,
+      "maxdd": -18.8,
+      "excess_vs_nifty500": 0.0,
+      "excess_vs_ew500": -4.8,
+      "t_monthly_excess": null,
+      "hit_rate": 0,
+      "years": 4.9
+    },
+    "EW500": {
+      "cagr": 14.6,
+      "vol": 18.3,
+      "maxdd": -24.8,
+      "excess_vs_nifty500": 4.8,
+      "excess_vs_ew500": 0.0,
+      "t_monthly_excess": 1.21,
+      "hit_rate": 59,
+      "years": 4.9
+    },
+    "V5M": {
+      "cagr": 10.2,
+      "vol": 15.7,
+      "maxdd": -21.5,
+      "excess_vs_nifty500": 0.4,
+      "excess_vs_ew500": -4.4,
+      "t_monthly_excess": 0.29,
+      "hit_rate": 50,
+      "years": 4.9
+    },
+    "MOM12": {
+      "cagr": 26.7,
+      "vol": 27.7,
+      "maxdd": -37.2,
+      "excess_vs_nifty500": 16.9,
+      "excess_vs_ew500": 12.1,
+      "t_monthly_excess": 1.66,
+      "hit_rate": 55,
+      "years": 4.9
+    },
+    "RAMOM": {
+      "cagr": 17.5,
+      "vol": 25.8,
+      "maxdd": -38.1,
+      "excess_vs_nifty500": 7.7,
+      "excess_vs_ew500": 2.9,
+      "t_monthly_excess": 0.99,
+      "hit_rate": 53,
+      "years": 4.9
+    },
+    "LOWVOL": {
+      "cagr": 5.6,
+      "vol": 11.6,
+      "maxdd": -20.7,
+      "excess_vs_nifty500": -4.3,
+      "excess_vs_ew500": -9.0,
+      "t_monthly_excess": -1.3,
+      "hit_rate": 47,
+      "years": 4.9
+    },
+    "V5M_TF": {
+      "cagr": 7.3,
+      "vol": 13.7,
+      "maxdd": -17.9,
+      "excess_vs_nifty500": -2.6,
+      "excess_vs_ew500": -7.3,
+      "t_monthly_excess": -0.54,
+      "hit_rate": 50,
+      "years": 4.9
+    },
+    "V5_SWING_REF": {
+      "cagr": 7.0,
+      "vol": 11.2,
+      "maxdd": -15.6,
+      "excess_vs_nifty500": -2.1,
+      "excess_vs_ew500": -8.8,
+      "t_monthly_excess": -0.23,
+      "hit_rate": 43,
+      "years": 4.7
+    }
+  },
+  "full": {
+    "NIFTY500": {
+      "cagr": 10.9,
+      "vol": 17.0,
+      "maxdd": -38.3,
+      "excess_vs_nifty500": 0.0,
+      "excess_vs_ew500": -0.5,
+      "t_monthly_excess": null,
+      "hit_rate": 0,
+      "years": 8.8
+    },
+    "EW500": {
+      "cagr": 11.4,
+      "vol": 19.7,
+      "maxdd": -56.6,
+      "excess_vs_nifty500": 0.5,
+      "excess_vs_ew500": 0.0,
+      "t_monthly_excess": 0.5,
+      "hit_rate": 55,
+      "years": 8.8
+    },
+    "V5M": {
+      "cagr": 14.6,
+      "vol": 17.4,
+      "maxdd": -40.3,
+      "excess_vs_nifty500": 3.7,
+      "excess_vs_ew500": 3.2,
+      "t_monthly_excess": 0.98,
+      "hit_rate": 52,
+      "years": 8.8
+    },
+    "MOM12": {
+      "cagr": 23.8,
+      "vol": 26.6,
+      "maxdd": -53.5,
+      "excess_vs_nifty500": 12.9,
+      "excess_vs_ew500": 12.4,
+      "t_monthly_excess": 2.01,
+      "hit_rate": 54,
+      "years": 8.8
+    },
+    "RAMOM": {
+      "cagr": 23.6,
+      "vol": 24.6,
+      "maxdd": -38.1,
+      "excess_vs_nifty500": 12.7,
+      "excess_vs_ew500": 12.3,
+      "t_monthly_excess": 2.18,
+      "hit_rate": 58,
+      "years": 8.8
+    },
+    "LOWVOL": {
+      "cagr": 7.9,
+      "vol": 12.5,
+      "maxdd": -24.5,
+      "excess_vs_nifty500": -3.0,
+      "excess_vs_ew500": -3.5,
+      "t_monthly_excess": -1.25,
+      "hit_rate": 45,
+      "years": 8.8
+    },
+    "V5M_TF": {
+      "cagr": 12.5,
+      "vol": 14.3,
+      "maxdd": -26.7,
+      "excess_vs_nifty500": 1.6,
+      "excess_vs_ew500": 1.1,
+      "t_monthly_excess": 0.14,
+      "hit_rate": 52,
+      "years": 8.8
+    },
+    "V5_SWING_REF": {
+      "cagr": 10.3,
+      "vol": 12.0,
+      "maxdd": -21.7,
+      "excess_vs_nifty500": NaN,
+      "excess_vs_ew500": NaN,
+      "t_monthly_excess": -0.23,
+      "hit_rate": 49,
+      "years": 8.7
+    }
+  },
+  "paper period 15 Jun 2026-": {
+    "NIFTY500": {
+      "cagr": 11.9,
+      "vol": 15.8,
+      "maxdd": -8.2,
+      "excess_vs_nifty500": 0.0,
+      "excess_vs_ew500": 8.1,
+      "t_monthly_excess": null,
+      "hit_rate": 0,
+      "years": 0.5
+    },
+    "EW500": {
+      "cagr": 3.9,
+      "vol": 14.2,
+      "maxdd": -11.3,
+      "excess_vs_nifty500": -8.1,
+      "excess_vs_ew500": 0.0,
+      "t_monthly_excess": -0.65,
+      "hit_rate": 40,
+      "years": 0.5
+    },
+    "V5M": {
+      "cagr": 24.0,
+      "vol": 13.0,
+      "maxdd": -7.9,
+      "excess_vs_nifty500": 12.1,
+      "excess_vs_ew500": 20.1,
+      "t_monthly_excess": 0.01,
+      "hit_rate": 60,
+      "years": 0.5
+    },
+    "MOM12": {
+      "cagr": 18.5,
+      "vol": 21.6,
+      "maxdd": -10.6,
+      "excess_vs_nifty500": 6.6,
+      "excess_vs_ew500": 14.6,
+      "t_monthly_excess": 0.06,
+      "hit_rate": 40,
+      "years": 0.5
+    },
+    "RAMOM": {
+      "cagr": 42.8,
+      "vol": 22.4,
+      "maxdd": -11.8,
+      "excess_vs_nifty500": 30.8,
+      "excess_vs_ew500": 38.9,
+      "t_monthly_excess": 0.32,
+      "hit_rate": 40,
+      "years": 0.5
+    },
+    "LOWVOL": {
+      "cagr": 0.8,
+      "vol": 11.9,
+      "maxdd": -12.7,
+      "excess_vs_nifty500": -11.1,
+      "excess_vs_ew500": -3.1,
+      "t_monthly_excess": -1.1,
+      "hit_rate": 40,
+      "years": 0.5
+    },
+    "V5M_TF": {
+      "cagr": 7.9,
+      "vol": 9.0,
+      "maxdd": -6.7,
+      "excess_vs_nifty500": -4.0,
+      "excess_vs_ew500": 4.0,
+      "t_monthly_excess": -0.45,
+      "hit_rate": 60,
+      "years": 0.5
+    },
+    "V5_SWING_REF": {
+      "cagr": 0.6,
+      "vol": 8.7,
+      "maxdd": -4.1,
+      "excess_vs_nifty500": 1.5,
+      "excess_vs_ew500": -14.7,
+      "t_monthly_excess": -0.13,
+      "hit_rate": 67,
+      "years": 0.3
+    }
+  },
+  "annual_turnover_pct": {
+    "EW500": 103,
+    "V5M": 581,
+    "MOM12": 304,
+    "RAMOM": 394,
+    "LOWVOL": 88,
+    "V5M_TF": 531
+  },
+  "qualifies": {
+    "V5M": false,
+    "MOM12": false,
+    "RAMOM": false,
+    "LOWVOL": false,
+    "V5M_TF": false
+  },
+  "yearly_pct": {
+    "2018": {
+      "EW500": -22.4,
+      "V5M": -2.0,
+      "MOM12": -21.4,
+      "RAMOM": -3.4,
+      "LOWVOL": -1.0,
+      "V5M_TF": -6.7,
+      "NIFTY500": -5.3
+    },
+    "2019": {
+      "EW500": -9.1,
+      "V5M": -2.3,
+      "MOM12": -3.0,
+      "RAMOM": 3.2,
+      "LOWVOL": 3.8,
+      "V5M_TF": -4.3,
+      "NIFTY500": 7.7
+    },
+    "2020": {
+      "EW500": 24.8,
+      "V5M": 37.6,
+      "MOM12": 71.7,
+      "RAMOM": 83.3,
+      "LOWVOL": 21.1,
+      "V5M_TF": 42.9,
+      "NIFTY500": 16.7
+    },
+    "2021": {
+      "EW500": 47.8,
+      "V5M": 54.9,
+      "MOM12": 52.9,
+      "RAMOM": 58.2,
+      "LOWVOL": 19.6,
+      "V5M_TF": 54.9,
+      "NIFTY500": 30.2
+    },
+    "2022": {
+      "EW500": 1.3,
+      "V5M": 0.3,
+      "MOM12": -3.1,
+      "RAMOM": -1.8,
+      "LOWVOL": -0.5,
+      "V5M_TF": -3.6,
+      "NIFTY500": 3.0
+    },
+    "2023": {
+      "EW500": 48.9,
+      "V5M": 29.4,
+      "MOM12": 96.5,
+      "RAMOM": 81.9,
+      "LOWVOL": 26.4,
+      "V5M_TF": 26.5,
+      "NIFTY500": 25.8
+    },
+    "2024": {
+      "EW500": 23.6,
+      "V5M": 26.2,
+      "MOM12": 49.7,
+      "RAMOM": 26.6,
+      "LOWVOL": 4.1,
+      "V5M_TF": 26.2,
+      "NIFTY500": 15.2
+    },
+    "2025": {
+      "EW500": 0.2,
+      "V5M": -5.5,
+      "MOM12": -3.4,
+      "RAMOM": -17.5,
+      "LOWVOL": 9.4,
+      "V5M_TF": -6.8,
+      "NIFTY500": 6.7
+    },
+    "2026": {
+      "EW500": 5.5,
+      "V5M": 4.7,
+      "MOM12": 18.5,
+      "RAMOM": 19.8,
+      "LOWVOL": -8.7,
+      "V5M_TF": -1.0,
+      "NIFTY500": 0.9
+    }
+  },
+  "end": "2026-11-27",
+  "latest_picks": {
+    "date": "2026-10-30",
+    "V5M": [
+      "ANANDRATHI",
+      "LAURUSLABS",
+      "SAILIFE",
+      "DIVISLAB",
+      "AUROPHARMA",
+      "BOSCHLTD",
+      "LALPATHLAB",
+      "SHYAMMETL",
+      "NAZARA",
+      "NEULANDLAB",
+      "TFCILTD",
+      "LENSKART",
+      "CASTROLIND",
+      "INDGN",
+      "AJANTPHARM",
+      "ZYDUSLIFE",
+      "SBC",
+      "GLAND",
+      "SHREEJISPG",
+      "WELSPUNLIV"
+    ],
+    "MOM12": [
+      "CUPID",
+      "SBC",
+      "TDPOWERSYS",
+      "KIRLOSENG",
+      "THANGAMAYL",
+      "RPTECH",
+      "SANSERA",
+      "CPPLUS",
+      "GRWRHITECH",
+      "AEROFLEX",
+      "SKYGOLD",
+      "WELCORP",
+      "SHREEJISPG",
+      "SHILPAMED",
+      "RRKABEL",
+      "INDSWFTLAB",
+      "KMEW",
+      "RUBICON",
+      "PRECWIRE",
+      "SETL"
+    ],
+    "RAMOM": [
+      "CUPID",
+      "SBC",
+      "SANSERA",
+      "LAURUSLABS",
+      "WELCORP",
+      "AEROFLEX",
+      "RPTECH",
+      "PAISALO",
+      "AVALON",
+      "CPPLUS",
+      "RRKABEL",
+      "CYIENTDLM",
+      "AETHER",
+      "SHILPAMED",
+      "SETL",
+      "SKYGOLD",
+      "SHREEJISPG",
+      "SBCL",
+      "INDSWFTLAB",
+      "RAYMOND"
+    ]
+  }
+}

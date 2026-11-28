@@ -1,0 +1,270 @@
+{
+  "nifty500": {
+    "design": 12.3,
+    "holdout": 9.8,
+    "dd_holdout": -18.8
+  },
+  "MOM12": {
+    "base (top500, 20 names, 0.35%)": {
+      "design": 21.4,
+      "holdout": 22.9,
+      "dd_holdout": -37.2
+    },
+    "top 200 universe": {
+      "design": 20.5,
+      "holdout": 16.1,
+      "dd_holdout": -41.7
+    },
+    "30 names": {
+      "design": 21.2,
+      "holdout": 21.7,
+      "dd_holdout": -39.2
+    },
+    "1.0% cost per side": {
+      "design": 16.9,
+      "holdout": 18.1,
+      "dd_holdout": -39.0
+    },
+    "10 biggest position gains removed": {
+      "design": 15.6,
+      "holdout": 18.9,
+      "dd_holdout": -37.2
+    }
+  },
+  "RAMOM": {
+    "base (top500, 20 names, 0.35%)": {
+      "design": 28.5,
+      "holdout": 22.4,
+      "dd_holdout": -31.3
+    },
+    "top 200 universe": {
+      "design": 26.7,
+      "holdout": 15.3,
+      "dd_holdout": -33.5
+    },
+    "30 names": {
+      "design": 30.6,
+      "holdout": 18.2,
+      "dd_holdout": -31.2
+    },
+    "1.0% cost per side": {
+      "design": 22.6,
+      "holdout": 16.6,
+      "dd_holdout": -34.1
+    },
+    "10 biggest position gains removed": {
+      "design": 21.7,
+      "holdout": 18.6,
+      "dd_holdout": -31.3
+    }
+  },
+  "V5M": {
+    "base (top500, 20 names, 0.35%)": {
+      "design": 17.1,
+      "holdout": 11.7,
+      "dd_holdout": -20.8
+    },
+    "top 200 universe": {
+      "design": 13.2,
+      "holdout": 8.3,
+      "dd_holdout": -20.0
+    },
+    "30 names": {
+      "design": 19.5,
+      "holdout": 11.5,
+      "dd_holdout": -19.6
+    },
+    "1.0% cost per side": {
+      "design": 8.4,
+      "holdout": 3.6,
+      "dd_holdout": -24.7
+    },
+    "10 biggest position gains removed": {
+      "design": 11.4,
+      "holdout": 11.2,
+      "dd_holdout": -20.8
+    }
+  },
+  "extreme_position_periods": [
+    {
+      "strategy": "MOM12",
+      "rebalance": "2020-03-31",
+      "symbol": "SUVEN",
+      "ret": 114.7,
+      "prices": "raw 20.35->39.50 adj 20.35->39.50 max 1d raw move 5%"
+    },
+    {
+      "strategy": "RAMOM",
+      "rebalance": "2020-03-31",
+      "symbol": "SUVEN",
+      "ret": 114.7,
+      "prices": "raw 20.35->39.50 adj 20.35->39.50 max 1d raw move 5%"
+    },
+    {
+      "strategy": "MOM12",
+      "rebalance": "2018-03-28",
+      "symbol": "DHANI",
+      "ret": 104.7,
+      "prices": "raw 249.90->500.35 adj 249.90->500.35 max 1d raw move 20%"
+    },
+    {
+      "strategy": "RAMOM",
+      "rebalance": "2018-03-28",
+      "symbol": "DHANI",
+      "ret": 104.7,
+      "prices": "raw 249.90->500.35 adj 249.90->500.35 max 1d raw move 20%"
+    },
+    {
+      "strategy": "RAMOM",
+      "rebalance": "2021-02-26",
+      "symbol": "ATGL",
+      "ret": 101.9,
+      "prices": "raw 525.45->1103.60 adj 525.45->1103.60 max 1d raw move 15%"
+    },
+    {
+      "strategy": "MOM12",
+      "rebalance": "2020-10-30",
+      "symbol": "TANLA",
+      "ret": 88.5,
+      "prices": "raw 341.30->781.80 adj 341.30->781.80 max 1d raw move 5%"
+    },
+    {
+      "strategy": "RAMOM",
+      "rebalance": "2020-10-30",
+      "symbol": "TANLA",
+      "ret": 88.5,
+      "prices": "raw 341.30->781.80 adj 341.30->781.80 max 1d raw move 5%"
+    },
+    {
+      "strategy": "MOM12",
+      "rebalance": "2022-07-29",
+      "symbol": "NDTV",
+      "ret": 86.5,
+      "prices": "raw 265.45->492.60 adj 265.45->492.60 max 1d raw move 10%"
+    },
+    {
+      "strategy": "MOM12",
+      "rebalance": "2023-05-31",
+      "symbol": "KPIGREEN",
+      "ret": 76.6,
+      "prices": "raw 494.30->863.15 adj 109.84->191.81 max 1d raw move 19%"
+    },
+    {
+      "strategy": "RAMOM",
+      "rebalance": "2023-05-31",
+      "symbol": "JBMA",
+      "ret": 73.0,
+      "prices": "raw 804.90->1299.95 adj 402.45->649.98 max 1d raw move 13%"
+    },
+    {
+      "strategy": "MOM12",
+      "rebalance": "2026-03-30",
+      "symbol": "STLTECH",
+      "ret": 70.5,
+      "prices": "raw 181.48->375.95 adj 181.48->375.95 max 1d raw move 10%"
+    },
+    {
+      "strategy": "RAMOM",
+      "rebalance": "2026-03-30",
+      "symbol": "MTARTECH",
+      "ret": 70.0,
+      "prices": "raw 3603.60->6470.00 adj 3603.60->6470.00 max 1d raw move 14%"
+    },
+    {
+      "strategy": "RAMOM",
+      "rebalance": "2023-12-29",
+      "symbol": "IRFC",
+      "ret": 69.2,
+      "prices": "raw 100.40->160.90 adj 100.40->160.90 max 1d raw move 15%"
+    },
+    {
+      "strategy": "MOM12",
+      "rebalance": "2021-11-30",
+      "symbol": "GRAVITA",
+      "ret": 64.3,
+      "prices": "raw 195.95->318.00 adj 195.95->318.00 max 1d raw move 18%"
+    },
+    {
+      "strategy": "MOM12",
+      "rebalance": "2023-06-30",
+      "symbol": "REFEX",
+      "ret": 63.7,
+      "prices": "raw 542.25->782.35 adj 108.45->156.47 max 1d raw move 10%"
+    },
+    {
+      "strategy": "RAMOM",
+      "rebalance": "2023-06-30",
+      "symbol": "REFEX",
+      "ret": 63.7,
+      "prices": "raw 542.25->782.35 adj 108.45->156.47 max 1d raw move 10%"
+    },
+    {
+      "strategy": "MOM12",
+      "rebalance": "2023-03-31",
+      "symbol": "FACT",
+      "ret": 62.5,
+      "prices": "raw 215.65->313.70 adj 215.65->313.70 max 1d raw move 20%"
+    },
+    {
+      "strategy": "RAMOM",
+      "rebalance": "2023-03-31",
+      "symbol": "FACT",
+      "ret": 62.5,
+      "prices": "raw 215.65->313.70 adj 215.65->313.70 max 1d raw move 20%"
+    },
+    {
+      "strategy": "MOM12",
+      "rebalance": "2021-08-31",
+      "symbol": "SURYAROSNI",
+      "ret": 60.7,
+      "prices": "raw 515.40->790.20 adj 128.85->197.55 max 1d raw move 18%"
+    },
+    {
+      "strategy": "MOM12",
+      "rebalance": "2020-07-31",
+      "symbol": "AARTIDRUGS",
+      "ret": 59.4,
+      "prices": "raw 1747.00->2856.95 adj 436.75->714.24 max 1d raw move 18%"
+    },
+    {
+      "strategy": "RAMOM",
+      "rebalance": "2020-07-31",
+      "symbol": "AARTIDRUGS",
+      "ret": 59.4,
+      "prices": "raw 1747.00->2856.95 adj 436.75->714.24 max 1d raw move 18%"
+    },
+    {
+      "strategy": "V5M",
+      "rebalance": "2020-07-31",
+      "symbol": "AARTIDRUGS",
+      "ret": 59.4,
+      "prices": "raw 1747.00->2856.95 adj 436.75->714.24 max 1d raw move 18%"
+    },
+    {
+      "strategy": "RAMOM",
+      "rebalance": "2021-01-29",
+      "symbol": "ADANIENT",
+      "ret": 58.5,
+      "prices": "raw 537.20->909.90 adj 537.20->909.90 max 1d raw move 9%"
+    },
+    {
+      "strategy": "V5M",
+      "rebalance": "2021-01-29",
+      "symbol": "ADANIENT",
+      "ret": 58.5,
+      "prices": "raw 537.20->909.90 adj 537.20->909.90 max 1d raw move 9%"
+    },
+    {
+      "strategy": "MOM12",
+      "rebalance": "2023-05-31",
+      "symbol": "MAZDOCK",
+      "ret": 58.1,
+      "prices": "raw 815.35->1292.55 adj 407.68->646.27 max 1d raw move 18%"
+    }
+  ],
+  "share_of_periods_over_50pct": {
+    "MOM12": 1.18,
+    "RAMOM": 1.08,
+    "V5M": 0.19
+  }
+}

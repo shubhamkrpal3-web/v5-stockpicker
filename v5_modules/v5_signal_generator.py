@@ -181,7 +181,7 @@ def apply_quality_gate(universe: pd.DataFrame, fdf: pd.DataFrame) -> tuple[pd.Da
         "CFO last yr +": u["cfo_last_year"].fillna(-1) > 0,
         "Promoter drop <= 2pp": u["promoter_drop_qoq_pp"].fillna(0) <= QG_MAX_PROMOTER_DROP_PP,
         "MarketCap >= ₹500 Cr": u["market_cap_inr"].fillna(0) >= QG_MIN_MARKET_CAP_INR,
-        "_fetched_ok":  u["_fetched_ok"].fillna(False),
+        "_fetched_ok":  u["_fetched_ok"].fillna(False).astype(bool),   # bool, so the rejection counts below are right
     }
     passes = pd.DataFrame(rules)
     u["QG_PASS"] = passes.all(axis=1)

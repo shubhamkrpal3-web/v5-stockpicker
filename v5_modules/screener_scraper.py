@@ -308,6 +308,7 @@ def _parse_screener_html(html: str, symbol: str) -> ScreenerData:
 # =========================================================
 class ScreenerScraper:
     BASE = "https://www.screener.in/company/{}/consolidated/"
+    STANDALONE = "https://www.screener.in/company/{}/"
 
     def __init__(
         self,
@@ -377,6 +378,16 @@ class ScreenerScraper:
             self.cache.put(symbol, empty)
             return empty
         data = _parse_screener_html(html, symbol).to_dict()
+        if not data["_fetched_ok"]:
+            # Screener leaves the consolidated page's headline ratios blank for some companies (NETWEB, PAGEIND,
+            # SBILIFE, CASTROLIND on 2026-11-28: "Market Cap Rs Cr.", "ROCE %"), so they never reached the cache
+            # and failed the quality gate for want of data. Their standalone page carries the figures.
+            alt_html = self._get(self.STANDALONE.format(symbol))
+            if alt_html is not None:
+                alt = _parse_screener_html(alt_html, symbol).to_dict()
+                if alt["_fetched_ok"]:
+                    alt["source_view"] = "standalone"
+                    data = alt
         if data["_fetched_ok"]:
             self.cache.put(symbol, data)
         return data

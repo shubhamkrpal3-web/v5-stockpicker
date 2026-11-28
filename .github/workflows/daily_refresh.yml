@@ -81,8 +81,13 @@ jobs:
           # Only refresh if symbols.txt exists; first run bootstraps via separate workflow
           if [ -f symbols.txt ]; then
             head -500 symbols.txt > /tmp/symbols_today.txt
+            # plus the monthly account's universe, so its quality gate has data for every stock it ranks
+            if [ -f data/live_signals/monthly/universe_symbols.txt ]; then
+              cat data/live_signals/monthly/universe_symbols.txt >> /tmp/symbols_today.txt
+            fi
+            awk 'NF && !seen[$0]++' /tmp/symbols_today.txt > /tmp/symbols_unique.txt
             python v5_modules/screener_scraper.py \
-              --bootstrap /tmp/symbols_today.txt \
+              --bootstrap /tmp/symbols_unique.txt \
               --cache-dir data/fundamentals
           fi
 
@@ -117,6 +122,21 @@ jobs:
             --risk-pct 0.01 \
             --min-close 20 \
             --min-traded-value 10000000
+
+      # Second paper account (since 30 Nov 2026): V5 picks held a month, rebalanced at the close after each
+      # month-end, no stops (monthly_paper.py). Independent of the swing ledger above. Non-fatal so the swing
+      # ledger and data are always committed; a failure is announced by the last step.
+      - name: Update monthly V5 paper account
+        id: monthly
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python v5_modules/monthly_paper.py \
+            --master data/market_database/master_history.csv \
+            --telegram
 
       # Advisory only: a Telegram outage must never block the Excel/email steps or the data commit
       # (2026-11-13: a read timeout here skipped the commit and lost the session's ledger update).
@@ -219,7 +239,7 @@ jobs:
 
       # The run succeeded and the data is committed, but a non-fatal report step failed.
       - name: Alert that a report step failed (data was committed)
-        if: success() && (steps.status.outcome == 'failure' || steps.excel.outcome == 'failure' || steps.email.outcome == 'failure')
+        if: success() && (steps.status.outcome == 'failure' || steps.excel.outcome == 'failure' || steps.email.outcome == 'failure' || steps.monthly.outcome == 'failure')
         continue-on-error: true
         env:
           BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -227,8 +247,10 @@ jobs:
           STATUS_OUTCOME: ${{ steps.status.outcome }}
           EXCEL_OUTCOME: ${{ steps.excel.outcome }}
           EMAIL_OUTCOME: ${{ steps.email.outcome }}
+          MONTHLY_OUTCOME: ${{ steps.monthly.outcome }}
         run: |
           FAILED=""
+          if [ "$MONTHLY_OUTCOME" = "failure" ]; then FAILED="$FAILED monthly-paper-account"; fi
           if [ "$STATUS_OUTCOME" = "failure" ]; then FAILED="$FAILED Telegram-status"; fi
           if [ "$EXCEL_OUTCOME" = "failure" ]; then FAILED="$FAILED Excel-tracker"; fi
           if [ "$EMAIL_OUTCOME" = "failure" ]; then FAILED="$FAILED email"; fi

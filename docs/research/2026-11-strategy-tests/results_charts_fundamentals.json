@@ -1,0 +1,1495 @@
+{
+  "S1_BREAKOUT_52W": {
+    "periods": {
+      "design 2018-2021": {
+        "cagr": 15.9,
+        "vol": 18.9,
+        "maxdd": -41.6,
+        "excess_vs_nifty500": 4.1,
+        "excess_vs_ew500": 8.8,
+        "t_monthly_excess": 0.38,
+        "hit_rate": 39
+      },
+      "holdout 2022-2026": {
+        "cagr": 5.1,
+        "vol": 20.5,
+        "maxdd": -39.8,
+        "excess_vs_nifty500": -4.7,
+        "excess_vs_ew500": -9.5,
+        "t_monthly_excess": -0.39,
+        "hit_rate": 43
+      },
+      "full": {
+        "cagr": 10.1,
+        "vol": 19.8,
+        "maxdd": -41.6,
+        "excess_vs_nifty500": -0.8,
+        "excess_vs_ew500": -1.3,
+        "t_monthly_excess": 0.03,
+        "hit_rate": 42
+      },
+      "paper period 15 Jun 2026-": {
+        "cagr": 48.3,
+        "vol": 19.1,
+        "maxdd": -7.5,
+        "excess_vs_nifty500": 36.4,
+        "excess_vs_ew500": 44.4,
+        "t_monthly_excess": 0.27,
+        "hit_rate": 40
+      }
+    },
+    "qualifies": false,
+    "trades_full": {
+      "trades": 1392,
+      "win_rate": 28.1,
+      "avg_win_pct": 25.6,
+      "avg_loss_pct": -7.6,
+      "profit_factor": 1.19,
+      "avg_days": 27.1,
+      "stop_exits_pct": 52.8
+    },
+    "trades_holdout": {
+      "trades": 800,
+      "win_rate": 28.1,
+      "avg_win_pct": 23.0,
+      "avg_loss_pct": -7.6,
+      "profit_factor": 1.12,
+      "avg_days": 27.3,
+      "stop_exits_pct": 52.2
+    },
+    "avg_invested_pct": 90,
+    "turnover_pct_yr": 738,
+    "yearly": {
+      "2018": -25.7,
+      "2019": -6.4,
+      "2020": 41.0,
+      "2021": 82.0,
+      "2022": -12.3,
+      "2023": 29.4,
+      "2024": 13.2,
+      "2025": -17.9,
+      "2026": 24.0
+    },
+    "robustness": {
+      "1% cost per side": {
+        "design": 5.2,
+        "holdout": -4.1,
+        "dd_holdout": -48.9
+      },
+      "top 200 universe": {
+        "design": 21.7,
+        "holdout": 4.9,
+        "dd_holdout": -32.3
+      },
+      "30 slots": {
+        "design": 15.4,
+        "holdout": 7.4,
+        "dd_holdout": -35.3
+      },
+      "10 largest trades removed": {
+        "design": 3.8,
+        "holdout": -2.1,
+        "dd_holdout": -41.1
+      }
+    }
+  },
+  "S2_TREND_TEMPLATE": {
+    "periods": {
+      "design 2018-2021": {
+        "cagr": 22.6,
+        "vol": 19.7,
+        "maxdd": -34.9,
+        "excess_vs_nifty500": 10.8,
+        "excess_vs_ew500": 15.5,
+        "t_monthly_excess": 0.94,
+        "hit_rate": 50
+      },
+      "holdout 2022-2026": {
+        "cagr": 7.3,
+        "vol": 21.3,
+        "maxdd": -41.5,
+        "excess_vs_nifty500": -2.5,
+        "excess_vs_ew500": -7.3,
+        "t_monthly_excess": 0.09,
+        "hit_rate": 48
+      },
+      "full": {
+        "cagr": 14.0,
+        "vol": 20.6,
+        "maxdd": -43.4,
+        "excess_vs_nifty500": 3.1,
+        "excess_vs_ew500": 2.6,
+        "t_monthly_excess": 0.63,
+        "hit_rate": 49
+      },
+      "paper period 15 Jun 2026-": {
+        "cagr": 53.0,
+        "vol": 18.5,
+        "maxdd": -9.6,
+        "excess_vs_nifty500": 41.1,
+        "excess_vs_ew500": 49.1,
+        "t_monthly_excess": 0.56,
+        "hit_rate": 40
+      }
+    },
+    "qualifies": false,
+    "trades_full": {
+      "trades": 1569,
+      "win_rate": 27.6,
+      "avg_win_pct": 26.7,
+      "avg_loss_pct": -7.2,
+      "profit_factor": 1.24,
+      "avg_days": 25.1,
+      "stop_exits_pct": 46.3
+    },
+    "trades_holdout": {
+      "trades": 898,
+      "win_rate": 26.9,
+      "avg_win_pct": 24.2,
+      "avg_loss_pct": -7.4,
+      "profit_factor": 1.12,
+      "avg_days": 24.6,
+      "stop_exits_pct": 48.6
+    },
+    "avg_invested_pct": 93,
+    "turnover_pct_yr": 818,
+    "yearly": {
+      "2018": -21.6,
+      "2019": -2.8,
+      "2020": 48.1,
+      "2021": 96.5,
+      "2022": -22.4,
+      "2023": 46.9,
+      "2024": 22.4,
+      "2025": -23.0,
+      "2026": 33.1
+    },
+    "robustness": {
+      "1% cost per side": {
+        "design": 9.8,
+        "holdout": -4.5,
+        "dd_holdout": -51.7
+      },
+      "top 200 universe": {
+        "design": 29.7,
+        "holdout": 6.7,
+        "dd_holdout": -32.3
+      },
+      "30 slots": {
+        "design": 24.4,
+        "holdout": 3.2,
+        "dd_holdout": -40.6
+      },
+      "10 largest trades removed": {
+        "design": 11.3,
+        "holdout": -2.1,
+        "dd_holdout": -42.0
+      }
+    }
+  },
+  "S3_DONCHIAN_55_20": {
+    "periods": {
+      "design 2018-2021": {
+        "cagr": 15.2,
+        "vol": 20.1,
+        "maxdd": -55.5,
+        "excess_vs_nifty500": 3.4,
+        "excess_vs_ew500": 8.1,
+        "t_monthly_excess": 0.44,
+        "hit_rate": 46
+      },
+      "holdout 2022-2026": {
+        "cagr": 1.9,
+        "vol": 21.3,
+        "maxdd": -41.8,
+        "excess_vs_nifty500": -8.0,
+        "excess_vs_ew500": -12.7,
+        "t_monthly_excess": -0.61,
+        "hit_rate": 41
+      },
+      "full": {
+        "cagr": 7.8,
+        "vol": 20.7,
+        "maxdd": -55.5,
+        "excess_vs_nifty500": -3.1,
+        "excess_vs_ew500": -3.6,
+        "t_monthly_excess": -0.16,
+        "hit_rate": 43
+      },
+      "paper period 15 Jun 2026-": {
+        "cagr": 38.4,
+        "vol": 17.7,
+        "maxdd": -7.9,
+        "excess_vs_nifty500": 26.5,
+        "excess_vs_ew500": 34.6,
+        "t_monthly_excess": 0.21,
+        "hit_rate": 40
+      }
+    },
+    "qualifies": false,
+    "trades_full": {
+      "trades": 1690,
+      "win_rate": 28.1,
+      "avg_win_pct": 24.7,
+      "avg_loss_pct": -7.5,
+      "profit_factor": 1.13,
+      "avg_days": 23.8,
+      "stop_exits_pct": 52.3
+    },
+    "trades_holdout": {
+      "trades": 947,
+      "win_rate": 29.3,
+      "avg_win_pct": 19.5,
+      "avg_loss_pct": -7.6,
+      "profit_factor": 1.03,
+      "avg_days": 23.9,
+      "stop_exits_pct": 51.0
+    },
+    "avg_invested_pct": 95,
+    "turnover_pct_yr": 876,
+    "yearly": {
+      "2018": -33.2,
+      "2019": -15.7,
+      "2020": 49.0,
+      "2021": 107.7,
+      "2022": -25.4,
+      "2023": 34.7,
+      "2024": 24.3,
+      "2025": -23.1,
+      "2026": 15.5
+    },
+    "robustness": {
+      "1% cost per side": {
+        "design": 3.3,
+        "holdout": -10.4,
+        "dd_holdout": -58.7
+      },
+      "top 200 universe": {
+        "design": 16.0,
+        "holdout": 3.3,
+        "dd_holdout": -37.1
+      },
+      "30 slots": {
+        "design": 14.4,
+        "holdout": 2.5,
+        "dd_holdout": -42.6
+      },
+      "10 largest trades removed": {
+        "design": 3.5,
+        "holdout": -3.3,
+        "dd_holdout": -43.2
+      }
+    }
+  },
+  "S4_PULLBACK_RSI2": {
+    "periods": {
+      "design 2018-2021": {
+        "cagr": -8.5,
+        "vol": 21.6,
+        "maxdd": -63.0,
+        "excess_vs_nifty500": -20.3,
+        "excess_vs_ew500": -15.6,
+        "t_monthly_excess": -3.29,
+        "hit_rate": 28
+      },
+      "holdout 2022-2026": {
+        "cagr": -9.4,
+        "vol": 21.2,
+        "maxdd": -41.8,
+        "excess_vs_nifty500": -19.2,
+        "excess_vs_ew500": -24.0,
+        "t_monthly_excess": -3.12,
+        "hit_rate": 34
+      },
+      "full": {
+        "cagr": -8.9,
+        "vol": 21.4,
+        "maxdd": -63.0,
+        "excess_vs_nifty500": -19.8,
+        "excess_vs_ew500": -20.3,
+        "t_monthly_excess": -4.66,
+        "hit_rate": 31
+      },
+      "paper period 15 Jun 2026-": {
+        "cagr": -4.0,
+        "vol": 16.6,
+        "maxdd": -10.9,
+        "excess_vs_nifty500": -15.9,
+        "excess_vs_ew500": -7.9,
+        "t_monthly_excess": -0.62,
+        "hit_rate": 40
+      }
+    },
+    "qualifies": false,
+    "trades_full": {
+      "trades": 9158,
+      "win_rate": 56.9,
+      "avg_win_pct": 2.8,
+      "avg_loss_pct": -3.9,
+      "profit_factor": 0.89,
+      "avg_days": 4.0,
+      "stop_exits_pct": 0.0
+    },
+    "trades_holdout": {
+      "trades": 5147,
+      "win_rate": 57.0,
+      "avg_win_pct": 2.7,
+      "avg_loss_pct": -3.9,
+      "profit_factor": 0.9,
+      "avg_days": 4.1,
+      "stop_exits_pct": 0.0
+    },
+    "avg_invested_pct": 84,
+    "turnover_pct_yr": 5243,
+    "yearly": {
+      "2018": -27.4,
+      "2019": -22.9,
+      "2020": -3.7,
+      "2021": 31.3,
+      "2022": -28.0,
+      "2023": 26.6,
+      "2024": -5.3,
+      "2025": -23.8,
+      "2026": -5.9
+    },
+    "robustness": {
+      "1% cost per side": {
+        "design": -53.4,
+        "holdout": -54.5,
+        "dd_holdout": -97.9
+      },
+      "top 200 universe": {
+        "design": -14.3,
+        "holdout": -13.3,
+        "dd_holdout": -52.8
+      },
+      "30 slots": {
+        "design": -14.0,
+        "holdout": -9.5,
+        "dd_holdout": -41.8
+      },
+      "10 largest trades removed": {
+        "design": -9.9,
+        "holdout": -10.2,
+        "dd_holdout": -44.2
+      }
+    }
+  },
+  "S5_GOLDEN_CROSS": {
+    "periods": {
+      "design 2018-2021": {
+        "cagr": 20.8,
+        "vol": 20.6,
+        "maxdd": -36.4,
+        "excess_vs_nifty500": 9.0,
+        "excess_vs_ew500": 13.7,
+        "t_monthly_excess": 1.3,
+        "hit_rate": 50
+      },
+      "holdout 2022-2026": {
+        "cagr": 7.5,
+        "vol": 17.9,
+        "maxdd": -25.7,
+        "excess_vs_nifty500": -2.3,
+        "excess_vs_ew500": -7.1,
+        "t_monthly_excess": -0.19,
+        "hit_rate": 43
+      },
+      "full": {
+        "cagr": 13.3,
+        "vol": 19.2,
+        "maxdd": -36.4,
+        "excess_vs_nifty500": 2.4,
+        "excess_vs_ew500": 1.9,
+        "t_monthly_excess": 0.63,
+        "hit_rate": 46
+      },
+      "paper period 15 Jun 2026-": {
+        "cagr": -13.7,
+        "vol": 13.3,
+        "maxdd": -11.3,
+        "excess_vs_nifty500": -25.6,
+        "excess_vs_ew500": -17.6,
+        "t_monthly_excess": -1.47,
+        "hit_rate": 20
+      }
+    },
+    "qualifies": false,
+    "trades_full": {
+      "trades": 241,
+      "win_rate": 35.3,
+      "avg_win_pct": 61.4,
+      "avg_loss_pct": -13.5,
+      "profit_factor": 1.97,
+      "avg_days": 154.2,
+      "stop_exits_pct": 0.0
+    },
+    "trades_holdout": {
+      "trades": 155,
+      "win_rate": 40.6,
+      "avg_win_pct": 67.6,
+      "avg_loss_pct": -11.9,
+      "profit_factor": 2.23,
+      "avg_days": 163.4,
+      "stop_exits_pct": 0.0
+    },
+    "avg_invested_pct": 96,
+    "turnover_pct_yr": 127,
+    "yearly": {
+      "2018": -12.2,
+      "2019": 17.8,
+      "2020": 32.5,
+      "2021": 53.0,
+      "2022": -7.9,
+      "2023": 46.4,
+      "2024": 18.0,
+      "2025": -1.6,
+      "2026": -8.2
+    },
+    "robustness": {
+      "1% cost per side": {
+        "design": 19.3,
+        "holdout": 6.4,
+        "dd_holdout": -26.7
+      },
+      "top 200 universe": {
+        "design": 8.4,
+        "holdout": 5.6,
+        "dd_holdout": -26.8
+      },
+      "30 slots": {
+        "design": 21.3,
+        "holdout": 10.8,
+        "dd_holdout": -20.5
+      },
+      "10 largest trades removed": {
+        "design": 8.7,
+        "holdout": 0.2,
+        "dd_holdout": -29.0
+      }
+    }
+  },
+  "S1_BREAKOUT_52W+QUALITY": {
+    "periods": {
+      "design 2018-2021": {
+        "cagr": 20.8,
+        "vol": 16.8,
+        "maxdd": -29.2,
+        "excess_vs_nifty500": 9.0,
+        "excess_vs_ew500": 13.6,
+        "t_monthly_excess": 0.71,
+        "hit_rate": 54
+      },
+      "holdout 2022-2026": {
+        "cagr": 1.8,
+        "vol": 17.9,
+        "maxdd": -36.0,
+        "excess_vs_nifty500": -8.1,
+        "excess_vs_ew500": -12.8,
+        "t_monthly_excess": -0.83,
+        "hit_rate": 48
+      },
+      "full": {
+        "cagr": 10.0,
+        "vol": 17.4,
+        "maxdd": -36.0,
+        "excess_vs_nifty500": -0.9,
+        "excess_vs_ew500": -1.4,
+        "t_monthly_excess": -0.16,
+        "hit_rate": 50
+      },
+      "paper period 15 Jun 2026-": {
+        "cagr": 9.3,
+        "vol": 21.1,
+        "maxdd": -12.9,
+        "excess_vs_nifty500": -2.6,
+        "excess_vs_ew500": 5.5,
+        "t_monthly_excess": -0.3,
+        "hit_rate": 40
+      }
+    },
+    "qualifies": false,
+    "trades_full": {
+      "trades": 1145,
+      "win_rate": 32.4,
+      "avg_win_pct": 22.3,
+      "avg_loss_pct": -7.3,
+      "profit_factor": 1.24,
+      "avg_days": 30.4,
+      "stop_exits_pct": 45.1
+    },
+    "trades_holdout": {
+      "trades": 703,
+      "win_rate": 30.6,
+      "avg_win_pct": 19.3,
+      "avg_loss_pct": -7.2,
+      "profit_factor": 1.09,
+      "avg_days": 29.2,
+      "stop_exits_pct": 45.2
+    },
+    "avg_invested_pct": 83,
+    "turnover_pct_yr": 641,
+    "yearly": {
+      "2018": -7.9,
+      "2019": -10.2,
+      "2020": 40.7,
+      "2021": 79.9,
+      "2022": -16.0,
+      "2023": 43.0,
+      "2024": 9.9,
+      "2025": -20.8,
+      "2026": 5.8
+    },
+    "robustness": {
+      "1% cost per side": {
+        "design": 12.6,
+        "holdout": -6.6,
+        "dd_holdout": -47.6
+      },
+      "top 200 universe": {
+        "design": 23.7,
+        "holdout": 3.1,
+        "dd_holdout": -20.7
+      },
+      "30 slots": {
+        "design": 21.2,
+        "holdout": 4.6,
+        "dd_holdout": -27.4
+      },
+      "10 largest trades removed": {
+        "design": 9.7,
+        "holdout": -2.7,
+        "dd_holdout": -38.2
+      }
+    }
+  },
+  "S2_TREND_TEMPLATE+QUALITY": {
+    "periods": {
+      "design 2018-2021": {
+        "cagr": 26.7,
+        "vol": 17.6,
+        "maxdd": -29.4,
+        "excess_vs_nifty500": 14.8,
+        "excess_vs_ew500": 19.5,
+        "t_monthly_excess": 1.21,
+        "hit_rate": 48
+      },
+      "holdout 2022-2026": {
+        "cagr": 2.2,
+        "vol": 19.4,
+        "maxdd": -38.2,
+        "excess_vs_nifty500": -7.6,
+        "excess_vs_ew500": -12.4,
+        "t_monthly_excess": -0.66,
+        "hit_rate": 47
+      },
+      "full": {
+        "cagr": 12.6,
+        "vol": 18.6,
+        "maxdd": -38.2,
+        "excess_vs_nifty500": 1.7,
+        "excess_vs_ew500": 1.2,
+        "t_monthly_excess": 0.32,
+        "hit_rate": 47
+      },
+      "paper period 15 Jun 2026-": {
+        "cagr": 15.1,
+        "vol": 19.9,
+        "maxdd": -17.5,
+        "excess_vs_nifty500": 3.2,
+        "excess_vs_ew500": 11.2,
+        "t_monthly_excess": -0.51,
+        "hit_rate": 40
+      }
+    },
+    "qualifies": false,
+    "trades_full": {
+      "trades": 1344,
+      "win_rate": 29.3,
+      "avg_win_pct": 23.7,
+      "avg_loss_pct": -6.6,
+      "profit_factor": 1.24,
+      "avg_days": 27.4,
+      "stop_exits_pct": 37.1
+    },
+    "trades_holdout": {
+      "trades": 807,
+      "win_rate": 28.6,
+      "avg_win_pct": 19.3,
+      "avg_loss_pct": -6.9,
+      "profit_factor": 1.05,
+      "avg_days": 26.0,
+      "stop_exits_pct": 39.0
+    },
+    "avg_invested_pct": 88,
+    "turnover_pct_yr": 733,
+    "yearly": {
+      "2018": -7.1,
+      "2019": -10.3,
+      "2020": 50.2,
+      "2021": 101.4,
+      "2022": -19.0,
+      "2023": 47.8,
+      "2024": 11.6,
+      "2025": -23.0,
+      "2026": 9.3
+    },
+    "robustness": {
+      "1% cost per side": {
+        "design": 12.8,
+        "holdout": -7.9,
+        "dd_holdout": -50.2
+      },
+      "top 200 universe": {
+        "design": 25.5,
+        "holdout": 1.6,
+        "dd_holdout": -30.6
+      },
+      "30 slots": {
+        "design": 23.1,
+        "holdout": 1.7,
+        "dd_holdout": -37.2
+      },
+      "10 largest trades removed": {
+        "design": 16.9,
+        "holdout": -3.4,
+        "dd_holdout": -38.3
+      }
+    }
+  },
+  "S3_DONCHIAN_55_20+QUALITY": {
+    "periods": {
+      "design 2018-2021": {
+        "cagr": 16.7,
+        "vol": 17.5,
+        "maxdd": -34.5,
+        "excess_vs_nifty500": 4.9,
+        "excess_vs_ew500": 9.5,
+        "t_monthly_excess": 0.39,
+        "hit_rate": 46
+      },
+      "holdout 2022-2026": {
+        "cagr": -0.1,
+        "vol": 19.5,
+        "maxdd": -43.3,
+        "excess_vs_nifty500": -9.9,
+        "excess_vs_ew500": -14.7,
+        "t_monthly_excess": -0.96,
+        "hit_rate": 48
+      },
+      "full": {
+        "cagr": 7.2,
+        "vol": 18.6,
+        "maxdd": -43.3,
+        "excess_vs_nifty500": -3.7,
+        "excess_vs_ew500": -4.1,
+        "t_monthly_excess": -0.5,
+        "hit_rate": 47
+      },
+      "paper period 15 Jun 2026-": {
+        "cagr": 19.4,
+        "vol": 20.2,
+        "maxdd": -12.0,
+        "excess_vs_nifty500": 7.5,
+        "excess_vs_ew500": 15.6,
+        "t_monthly_excess": -0.19,
+        "hit_rate": 40
+      }
+    },
+    "qualifies": false,
+    "trades_full": {
+      "trades": 1515,
+      "win_rate": 29.6,
+      "avg_win_pct": 21.1,
+      "avg_loss_pct": -6.9,
+      "profit_factor": 1.14,
+      "avg_days": 25.6,
+      "stop_exits_pct": 50.5
+    },
+    "trades_holdout": {
+      "trades": 905,
+      "win_rate": 29.4,
+      "avg_win_pct": 17.5,
+      "avg_loss_pct": -6.9,
+      "profit_factor": 1.0,
+      "avg_days": 24.3,
+      "stop_exits_pct": 51.7
+    },
+    "avg_invested_pct": 91,
+    "turnover_pct_yr": 817,
+    "yearly": {
+      "2018": -14.3,
+      "2019": -9.3,
+      "2020": 33.2,
+      "2021": 76.5,
+      "2022": -19.7,
+      "2023": 45.1,
+      "2024": 5.7,
+      "2025": -27.3,
+      "2026": 13.0
+    },
+    "robustness": {
+      "1% cost per side": {
+        "design": 5.9,
+        "holdout": -10.5,
+        "dd_holdout": -57.1
+      },
+      "top 200 universe": {
+        "design": 18.2,
+        "holdout": -3.0,
+        "dd_holdout": -32.5
+      },
+      "30 slots": {
+        "design": 10.7,
+        "holdout": -1.6,
+        "dd_holdout": -42.7
+      },
+      "10 largest trades removed": {
+        "design": 11.8,
+        "holdout": -5.3,
+        "dd_holdout": -43.3
+      }
+    }
+  },
+  "S4_PULLBACK_RSI2+QUALITY": {
+    "periods": {
+      "design 2018-2021": {
+        "cagr": -12.7,
+        "vol": 18.3,
+        "maxdd": -62.4,
+        "excess_vs_nifty500": -24.5,
+        "excess_vs_ew500": -19.9,
+        "t_monthly_excess": -4.22,
+        "hit_rate": 26
+      },
+      "holdout 2022-2026": {
+        "cagr": -13.6,
+        "vol": 17.6,
+        "maxdd": -53.7,
+        "excess_vs_nifty500": -23.5,
+        "excess_vs_ew500": -28.3,
+        "t_monthly_excess": -4.51,
+        "hit_rate": 21
+      },
+      "full": {
+        "cagr": -13.3,
+        "vol": 17.9,
+        "maxdd": -72.8,
+        "excess_vs_nifty500": -24.1,
+        "excess_vs_ew500": -24.6,
+        "t_monthly_excess": -6.33,
+        "hit_rate": 23
+      },
+      "paper period 15 Jun 2026-": {
+        "cagr": -7.8,
+        "vol": 14.4,
+        "maxdd": -9.8,
+        "excess_vs_nifty500": -19.7,
+        "excess_vs_ew500": -11.7,
+        "t_monthly_excess": -0.91,
+        "hit_rate": 20
+      }
+    },
+    "qualifies": false,
+    "trades_full": {
+      "trades": 7436,
+      "win_rate": 55.2,
+      "avg_win_pct": 2.5,
+      "avg_loss_pct": -3.8,
+      "profit_factor": 0.78,
+      "avg_days": 4.2,
+      "stop_exits_pct": 0.0
+    },
+    "trades_holdout": {
+      "trades": 4235,
+      "win_rate": 55.0,
+      "avg_win_pct": 2.6,
+      "avg_loss_pct": -3.8,
+      "profit_factor": 0.8,
+      "avg_days": 4.2,
+      "stop_exits_pct": 0.0
+    },
+    "avg_invested_pct": 70,
+    "turnover_pct_yr": 4205,
+    "yearly": {
+      "2018": -31.3,
+      "2019": -13.9,
+      "2020": -14.7,
+      "2021": 16.4,
+      "2022": -36.3,
+      "2023": 24.3,
+      "2024": -8.8,
+      "2025": -23.9,
+      "2026": -11.5
+    },
+    "robustness": {
+      "1% cost per side": {
+        "design": -49.0,
+        "holdout": -51.0,
+        "dd_holdout": -97.0
+      },
+      "top 200 universe": {
+        "design": -11.5,
+        "holdout": -11.8,
+        "dd_holdout": -48.3
+      },
+      "30 slots": {
+        "design": -13.5,
+        "holdout": -13.4,
+        "dd_holdout": -52.5
+      },
+      "10 largest trades removed": {
+        "design": -13.9,
+        "holdout": -14.3,
+        "dd_holdout": -55.3
+      }
+    }
+  },
+  "S5_GOLDEN_CROSS+QUALITY": {
+    "periods": {
+      "design 2018-2021": {
+        "cagr": 26.2,
+        "vol": 18.1,
+        "maxdd": -30.1,
+        "excess_vs_nifty500": 14.3,
+        "excess_vs_ew500": 19.0,
+        "t_monthly_excess": 1.76,
+        "hit_rate": 57
+      },
+      "holdout 2022-2026": {
+        "cagr": 11.0,
+        "vol": 17.1,
+        "maxdd": -27.1,
+        "excess_vs_nifty500": 1.2,
+        "excess_vs_ew500": -3.6,
+        "t_monthly_excess": 0.66,
+        "hit_rate": 47
+      },
+      "full": {
+        "cagr": 17.8,
+        "vol": 17.5,
+        "maxdd": -33.0,
+        "excess_vs_nifty500": 6.9,
+        "excess_vs_ew500": 6.4,
+        "t_monthly_excess": 1.45,
+        "hit_rate": 50
+      },
+      "paper period 15 Jun 2026-": {
+        "cagr": 9.6,
+        "vol": 13.0,
+        "maxdd": -8.1,
+        "excess_vs_nifty500": -2.3,
+        "excess_vs_ew500": 5.8,
+        "t_monthly_excess": -0.27,
+        "hit_rate": 60
+      }
+    },
+    "qualifies": false,
+    "trades_full": {
+      "trades": 204,
+      "win_rate": 37.3,
+      "avg_win_pct": 75.0,
+      "avg_loss_pct": -13.1,
+      "profit_factor": 2.42,
+      "avg_days": 169.6,
+      "stop_exits_pct": 0.0
+    },
+    "trades_holdout": {
+      "trades": 132,
+      "win_rate": 40.9,
+      "avg_win_pct": 89.0,
+      "avg_loss_pct": -12.4,
+      "profit_factor": 2.66,
+      "avg_days": 178.6,
+      "stop_exits_pct": 0.0
+    },
+    "avg_invested_pct": 91,
+    "turnover_pct_yr": 115,
+    "yearly": {
+      "2018": -6.7,
+      "2019": 9.9,
+      "2020": 51.1,
+      "2021": 60.2,
+      "2022": -13.3,
+      "2023": 44.3,
+      "2024": 36.3,
+      "2025": -2.0,
+      "2026": 1.8
+    },
+    "robustness": {
+      "1% cost per side": {
+        "design": 25.0,
+        "holdout": 8.8,
+        "dd_holdout": -28.3
+      },
+      "top 200 universe": {
+        "design": 11.9,
+        "holdout": 3.0,
+        "dd_holdout": -25.6
+      },
+      "30 slots": {
+        "design": 23.3,
+        "holdout": 10.0,
+        "dd_holdout": -20.6
+      },
+      "10 largest trades removed": {
+        "design": 12.0,
+        "holdout": 1.6,
+        "dd_holdout": -25.8
+      }
+    }
+  },
+  "RAMOM": {
+    "periods": {
+      "design 2018-2021": {
+        "cagr": 31.3,
+        "vol": 23.0,
+        "maxdd": -37.2,
+        "excess_vs_nifty500": 19.5,
+        "excess_vs_ew500": 24.2,
+        "t_monthly_excess": 2.36,
+        "hit_rate": 63
+      },
+      "holdout 2022-2026": {
+        "cagr": 17.5,
+        "vol": 25.8,
+        "maxdd": -38.1,
+        "excess_vs_nifty500": 7.7,
+        "excess_vs_ew500": 2.9,
+        "t_monthly_excess": 0.99,
+        "hit_rate": 53
+      },
+      "full": {
+        "cagr": 23.6,
+        "vol": 24.6,
+        "maxdd": -38.1,
+        "excess_vs_nifty500": 12.7,
+        "excess_vs_ew500": 12.3,
+        "t_monthly_excess": 2.18,
+        "hit_rate": 58
+      },
+      "paper period 15 Jun 2026-": {
+        "cagr": 42.8,
+        "vol": 22.4,
+        "maxdd": -11.8,
+        "excess_vs_nifty500": 30.8,
+        "excess_vs_ew500": 38.9,
+        "t_monthly_excess": 0.32,
+        "hit_rate": 40
+      }
+    },
+    "turnover_pct_yr": 394,
+    "yearly": {
+      "2018": -3.0,
+      "2019": 3.2,
+      "2020": 83.3,
+      "2021": 58.2,
+      "2022": -1.8,
+      "2023": 81.9,
+      "2024": 26.6,
+      "2025": -17.5,
+      "2026": 19.8
+    },
+    "qualifies": false,
+    "robustness": {
+      "1% cost per side": {
+        "design": 25.4,
+        "holdout": 11.4,
+        "dd_holdout": -44.2
+      },
+      "top 200 universe": {
+        "design": 26.9,
+        "holdout": 15.1,
+        "dd_holdout": -34.2
+      },
+      "30 names": {
+        "design": 30.4,
+        "holdout": 14.4,
+        "dd_holdout": -33.7
+      },
+      "10 largest position-months removed": {
+        "design": 24.0,
+        "holdout": 14.0,
+        "dd_holdout": -38.1
+      }
+    }
+  },
+  "RAMOM+QUALITY": {
+    "periods": {
+      "design 2018-2021": {
+        "cagr": 27.2,
+        "vol": 22.0,
+        "maxdd": -33.4,
+        "excess_vs_nifty500": 15.4,
+        "excess_vs_ew500": 20.1,
+        "t_monthly_excess": 1.86,
+        "hit_rate": 61
+      },
+      "holdout 2022-2026": {
+        "cagr": 12.5,
+        "vol": 23.5,
+        "maxdd": -31.5,
+        "excess_vs_nifty500": 2.6,
+        "excess_vs_ew500": -2.1,
+        "t_monthly_excess": 0.48,
+        "hit_rate": 52
+      },
+      "full": {
+        "cagr": 19.1,
+        "vol": 22.8,
+        "maxdd": -33.4,
+        "excess_vs_nifty500": 8.2,
+        "excess_vs_ew500": 7.7,
+        "t_monthly_excess": 1.62,
+        "hit_rate": 56
+      },
+      "paper period 15 Jun 2026-": {
+        "cagr": 14.9,
+        "vol": 21.7,
+        "maxdd": -12.1,
+        "excess_vs_nifty500": 2.9,
+        "excess_vs_ew500": 11.0,
+        "t_monthly_excess": -0.02,
+        "hit_rate": 40
+      }
+    },
+    "turnover_pct_yr": 313,
+    "yearly": {
+      "2018": -10.0,
+      "2019": 8.2,
+      "2020": 46.5,
+      "2021": 80.0,
+      "2022": 0.7,
+      "2023": 64.6,
+      "2024": 19.9,
+      "2025": -14.2,
+      "2026": 6.9
+    },
+    "qualifies": false,
+    "robustness": {
+      "1% cost per side": {
+        "design": 22.7,
+        "holdout": 7.9,
+        "dd_holdout": -36.0
+      },
+      "top 200 universe": {
+        "design": 33.9,
+        "holdout": 5.5,
+        "dd_holdout": -35.1
+      },
+      "30 names": {
+        "design": 24.6,
+        "holdout": 12.5,
+        "dd_holdout": -28.7
+      },
+      "10 largest position-months removed": {
+        "design": 20.8,
+        "holdout": 10.4,
+        "dd_holdout": -31.5
+      }
+    }
+  },
+  "V5M": {
+    "periods": {
+      "design 2018-2021": {
+        "cagr": 20.1,
+        "vol": 19.3,
+        "maxdd": -40.3,
+        "excess_vs_nifty500": 8.3,
+        "excess_vs_ew500": 13.0,
+        "t_monthly_excess": 1.18,
+        "hit_rate": 57
+      },
+      "holdout 2022-2026": {
+        "cagr": 10.2,
+        "vol": 15.7,
+        "maxdd": -21.5,
+        "excess_vs_nifty500": 0.4,
+        "excess_vs_ew500": -4.4,
+        "t_monthly_excess": 0.29,
+        "hit_rate": 50
+      },
+      "full": {
+        "cagr": 14.6,
+        "vol": 17.4,
+        "maxdd": -40.3,
+        "excess_vs_nifty500": 3.7,
+        "excess_vs_ew500": 3.2,
+        "t_monthly_excess": 0.98,
+        "hit_rate": 52
+      },
+      "paper period 15 Jun 2026-": {
+        "cagr": 24.0,
+        "vol": 13.0,
+        "maxdd": -7.9,
+        "excess_vs_nifty500": 12.1,
+        "excess_vs_ew500": 20.1,
+        "t_monthly_excess": 0.01,
+        "hit_rate": 60
+      }
+    },
+    "turnover_pct_yr": 581,
+    "yearly": {
+      "2018": -1.7,
+      "2019": -2.3,
+      "2020": 37.6,
+      "2021": 54.9,
+      "2022": 0.3,
+      "2023": 29.4,
+      "2024": 26.2,
+      "2025": -5.5,
+      "2026": 4.7
+    },
+    "qualifies": false,
+    "robustness": {
+      "1% cost per side": {
+        "design": 11.4,
+        "holdout": 2.4,
+        "dd_holdout": -27.2
+      },
+      "top 200 universe": {
+        "design": 13.9,
+        "holdout": 7.9,
+        "dd_holdout": -22.1
+      },
+      "30 names": {
+        "design": 19.9,
+        "holdout": 10.3,
+        "dd_holdout": -21.0
+      },
+      "10 largest position-months removed": {
+        "design": 15.3,
+        "holdout": 8.7,
+        "dd_holdout": -21.5
+      }
+    }
+  },
+  "V5M+QUALITY": {
+    "periods": {
+      "design 2018-2021": {
+        "cagr": 24.4,
+        "vol": 18.6,
+        "maxdd": -33.9,
+        "excess_vs_nifty500": 12.6,
+        "excess_vs_ew500": 17.3,
+        "t_monthly_excess": 1.84,
+        "hit_rate": 59
+      },
+      "holdout 2022-2026": {
+        "cagr": 12.9,
+        "vol": 14.8,
+        "maxdd": -21.4,
+        "excess_vs_nifty500": 3.1,
+        "excess_vs_ew500": -1.7,
+        "t_monthly_excess": 0.95,
+        "hit_rate": 52
+      },
+      "full": {
+        "cagr": 17.9,
+        "vol": 16.6,
+        "maxdd": -33.9,
+        "excess_vs_nifty500": 7.1,
+        "excess_vs_ew500": 6.6,
+        "t_monthly_excess": 1.77,
+        "hit_rate": 54
+      },
+      "paper period 15 Jun 2026-": {
+        "cagr": 25.6,
+        "vol": 12.8,
+        "maxdd": -8.5,
+        "excess_vs_nifty500": 13.7,
+        "excess_vs_ew500": 21.7,
+        "t_monthly_excess": 0.05,
+        "hit_rate": 60
+      }
+    },
+    "turnover_pct_yr": 463,
+    "yearly": {
+      "2018": 2.1,
+      "2019": 0.9,
+      "2020": 47.9,
+      "2021": 54.5,
+      "2022": 3.8,
+      "2023": 41.5,
+      "2024": 25.6,
+      "2025": -10.5,
+      "2026": 10.4
+    },
+    "qualifies": false,
+    "robustness": {
+      "1% cost per side": {
+        "design": 17.3,
+        "holdout": 6.4,
+        "dd_holdout": -27.5
+      },
+      "top 200 universe": {
+        "design": 23.6,
+        "holdout": 6.1,
+        "dd_holdout": -23.8
+      },
+      "30 names": {
+        "design": 21.7,
+        "holdout": 12.2,
+        "dd_holdout": -22.0
+      },
+      "10 largest position-months removed": {
+        "design": 19.6,
+        "holdout": 11.3,
+        "dd_holdout": -23.5
+      }
+    }
+  },
+  "MOM12": {
+    "periods": {
+      "design 2018-2021": {
+        "cagr": 19.5,
+        "vol": 25.1,
+        "maxdd": -53.5,
+        "excess_vs_nifty500": 7.7,
+        "excess_vs_ew500": 12.4,
+        "t_monthly_excess": 0.91,
+        "hit_rate": 52
+      },
+      "holdout 2022-2026": {
+        "cagr": 26.7,
+        "vol": 27.7,
+        "maxdd": -37.2,
+        "excess_vs_nifty500": 16.9,
+        "excess_vs_ew500": 12.1,
+        "t_monthly_excess": 1.66,
+        "hit_rate": 55
+      },
+      "full": {
+        "cagr": 23.8,
+        "vol": 26.6,
+        "maxdd": -53.5,
+        "excess_vs_nifty500": 12.9,
+        "excess_vs_ew500": 12.4,
+        "t_monthly_excess": 2.01,
+        "hit_rate": 54
+      },
+      "paper period 15 Jun 2026-": {
+        "cagr": 18.5,
+        "vol": 21.6,
+        "maxdd": -10.6,
+        "excess_vs_nifty500": 6.6,
+        "excess_vs_ew500": 14.6,
+        "t_monthly_excess": 0.06,
+        "hit_rate": 40
+      }
+    },
+    "turnover_pct_yr": 304,
+    "yearly": {
+      "2018": -21.1,
+      "2019": -3.0,
+      "2020": 71.7,
+      "2021": 52.9,
+      "2022": -3.1,
+      "2023": 96.5,
+      "2024": 49.7,
+      "2025": -3.4,
+      "2026": 18.5
+    },
+    "qualifies": false,
+    "robustness": {
+      "1% cost per side": {
+        "design": 15.2,
+        "holdout": 21.8,
+        "dd_holdout": -39.0
+      },
+      "top 200 universe": {
+        "design": 22.7,
+        "holdout": 18.0,
+        "dd_holdout": -40.4
+      },
+      "30 names": {
+        "design": 20.7,
+        "holdout": 25.2,
+        "dd_holdout": -39.5
+      },
+      "10 largest position-months removed": {
+        "design": 14.7,
+        "holdout": 21.9,
+        "dd_holdout": -37.2
+      }
+    }
+  },
+  "MOM12+QUALITY": {
+    "periods": {
+      "design 2018-2021": {
+        "cagr": 18.3,
+        "vol": 23.7,
+        "maxdd": -49.7,
+        "excess_vs_nifty500": 6.5,
+        "excess_vs_ew500": 11.2,
+        "t_monthly_excess": 0.91,
+        "hit_rate": 50
+      },
+      "holdout 2022-2026": {
+        "cagr": 19.7,
+        "vol": 26.0,
+        "maxdd": -29.1,
+        "excess_vs_nifty500": 9.8,
+        "excess_vs_ew500": 5.1,
+        "t_monthly_excess": 1.28,
+        "hit_rate": 53
+      },
+      "full": {
+        "cagr": 19.4,
+        "vol": 25.0,
+        "maxdd": -49.7,
+        "excess_vs_nifty500": 8.5,
+        "excess_vs_ew500": 8.0,
+        "t_monthly_excess": 1.63,
+        "hit_rate": 52
+      },
+      "paper period 15 Jun 2026-": {
+        "cagr": 8.6,
+        "vol": 22.2,
+        "maxdd": -13.3,
+        "excess_vs_nifty500": -3.3,
+        "excess_vs_ew500": 4.7,
+        "t_monthly_excess": -0.2,
+        "hit_rate": 40
+      }
+    },
+    "turnover_pct_yr": 251,
+    "yearly": {
+      "2018": -26.5,
+      "2019": 5.4,
+      "2020": 40.6,
+      "2021": 77.2,
+      "2022": 8.0,
+      "2023": 67.1,
+      "2024": 33.5,
+      "2025": -6.3,
+      "2026": 9.3
+    },
+    "qualifies": false,
+    "robustness": {
+      "1% cost per side": {
+        "design": 14.9,
+        "holdout": 15.7,
+        "dd_holdout": -32.3
+      },
+      "top 200 universe": {
+        "design": 27.4,
+        "holdout": 7.7,
+        "dd_holdout": -33.4
+      },
+      "30 names": {
+        "design": 16.9,
+        "holdout": 15.9,
+        "dd_holdout": -32.0
+      },
+      "10 largest position-months removed": {
+        "design": 13.7,
+        "holdout": 16.1,
+        "dd_holdout": -29.1
+      }
+    }
+  },
+  "_baselines": {
+    "NIFTY500": {
+      "design 2018-2021": {
+        "cagr": 11.8,
+        "vol": 19.4,
+        "maxdd": -38.3,
+        "excess_vs_nifty500": 0.0,
+        "excess_vs_ew500": 4.7,
+        "t_monthly_excess": null,
+        "hit_rate": 0
+      },
+      "holdout 2022-2026": {
+        "cagr": 9.8,
+        "vol": 14.8,
+        "maxdd": -18.8,
+        "excess_vs_nifty500": 0.0,
+        "excess_vs_ew500": -4.8,
+        "t_monthly_excess": null,
+        "hit_rate": 0
+      },
+      "full": {
+        "cagr": 10.9,
+        "vol": 17.0,
+        "maxdd": -38.3,
+        "excess_vs_nifty500": 0.0,
+        "excess_vs_ew500": -0.5,
+        "t_monthly_excess": null,
+        "hit_rate": 0
+      },
+      "paper period 15 Jun 2026-": {
+        "cagr": 11.9,
+        "vol": 15.8,
+        "maxdd": -8.2,
+        "excess_vs_nifty500": 0.0,
+        "excess_vs_ew500": 8.1,
+        "t_monthly_excess": null,
+        "hit_rate": 0
+      }
+    },
+    "EW500": {
+      "design 2018-2021": {
+        "cagr": 7.1,
+        "vol": 21.3,
+        "maxdd": -56.6,
+        "excess_vs_nifty500": -4.7,
+        "excess_vs_ew500": 0.0,
+        "t_monthly_excess": -0.41,
+        "hit_rate": 50
+      },
+      "holdout 2022-2026": {
+        "cagr": 14.6,
+        "vol": 18.3,
+        "maxdd": -24.8,
+        "excess_vs_nifty500": 4.8,
+        "excess_vs_ew500": 0.0,
+        "t_monthly_excess": 1.21,
+        "hit_rate": 59
+      },
+      "full": {
+        "cagr": 11.4,
+        "vol": 19.7,
+        "maxdd": -56.6,
+        "excess_vs_nifty500": 0.5,
+        "excess_vs_ew500": 0.0,
+        "t_monthly_excess": 0.5,
+        "hit_rate": 55
+      },
+      "paper period 15 Jun 2026-": {
+        "cagr": 3.9,
+        "vol": 14.2,
+        "maxdd": -11.3,
+        "excess_vs_nifty500": -8.1,
+        "excess_vs_ew500": 0.0,
+        "t_monthly_excess": -0.65,
+        "hit_rate": 40
+      }
+    },
+    "yearly": {
+      "NIFTY500": {
+        "2018": -5.3,
+        "2019": 7.7,
+        "2020": 16.7,
+        "2021": 30.2,
+        "2022": 3.0,
+        "2023": 25.8,
+        "2024": 15.2,
+        "2025": 6.7,
+        "2026": 0.9
+      },
+      "EW500": {
+        "2018": -21.9,
+        "2019": -9.1,
+        "2020": 24.8,
+        "2021": 47.8,
+        "2022": 1.3,
+        "2023": 48.9,
+        "2024": 23.6,
+        "2025": 0.2,
+        "2026": 5.5
+      }
+    }
+  },
+  "_end": "2026-11-27"
+}

@@ -194,6 +194,32 @@ class Book:
         h.state = CLOSED
         self._note(h, d, f"closed {reason} at {px:.4f} x {h.qty:g}")
 
+    def reduce_position(self, h: Holding, d: str, qty: int, px: float, reason: str) -> float:
+        """Sell `qty` shares of an open share holding at `px` (a partial sale, e.g. trimming to equal weight).
+        The rest stays open with its cost basis reduced in proportion; selling the whole quantity closes the
+        holding. Returns the proceeds after costs (0 if nothing was sold)."""
+        if h.state != OPEN or h.kind != "shares" or qty < 1 or not px or px <= 0:
+            return 0.0
+        if qty >= h.qty:
+            before = self.cash
+            self._close(h, d, px, reason)
+            return self.cash - before
+        basis = h.cost_basis * qty / h.qty
+        gross = px * qty
+        proceeds = gross - self.cost(gross, "sell", h.symbol, d)
+        self.cash += proceeds
+        self.trades.append({
+            "hid": h.hid, "symbol": h.symbol, "origin": h.origin, "entry_date": h.entry_date, "exit_date": d,
+            "regime": h.regime, "entry": h.entry_price, "exit": float(px), "stop0": h.stop0, "qty": float(qty),
+            "reason": reason, "days": h.days, "cost_basis": basis, "proceeds": proceeds, "pnl": proceeds - basis,
+            "cost_note": h.cost_note, "provisional": h.provisional,
+            "ret": (px / h.entry_price - 1) if h.entry_price else float("nan"), "r_mult": float("nan"),
+        })
+        h.qty -= qty
+        h.cost_basis -= basis
+        self._note(h, d, f"sold {qty:g} at {px:.4f} ({reason}); {h.qty:g} left")
+        return proceeds
+
     # ------------------------------------------------------------ entry
     def open_position(self, symbol: str, d: str, qty: int, fill: float, atr_prev: float | None,
                       regime: str = "", stop_mult: float = 2.0, stop: float | None = None) -> Holding | None:

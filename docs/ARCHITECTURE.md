@@ -43,6 +43,8 @@ rules) and broker review before any of this code is used that way.
 | `research_system/setup_registry.json` | Every admitted setup with its historical record |
 | `config/risk_config.example.toml` | Risk configuration template |
 | `v5_modules/corporate_actions.py` | Split/bonus adjustment used by everything |
+| `v5_modules/monthly_strategy.py` | Monthly V5 portfolio: universe, quality gate, V5 score, 20 names with a top-40 buffer |
+| `v5_modules/monthly_paper.py` | Monthly V5 paper account (nightly; files in `data/live_signals/monthly/`) |
 
 ## Session schedule
 
@@ -233,6 +235,33 @@ marks); entries are never back-filled for an entry day that has passed.
 Stops are planned controls, not guaranteed execution prices. Gaps, halts, thin
 order books, and rejected or partial orders can make the realised loss exceed
 the planned amount.
+
+## Monthly V5 paper account
+
+Since 30 Nov 2026 a second paper account runs beside the V5 swing ledger. It holds V5's own picks for a month
+instead of trading them weekly with stops, which tested better (evidence and caveats in
+`docs/research/2026-11-strategy-tests/`). It starts with Rs 2,00,000 in cash at the 30 Nov 2026 close.
+
+- **Selection** (`monthly_strategy.py`): at each month-end close, the 500 most traded NSE stocks over 63 sessions
+  (raw close at least Rs 20, a year of history, ETFs removed using `data/reference/etf_symbols.csv` and ETF-shaped
+  symbols without Screener company data), filtered by the live V5 quality gate, ranked by the V5 score within the
+  gated set. Twenty names; a holding stays while it ranks within the top 40.
+- **Trading** (`monthly_paper.py`): equal weight, rebalanced at the close of the first session after the month-end.
+  Holdings that left the list are sold; kept holdings are trimmed or topped up only when more than 5% of the target
+  value away from it; whole shares only, so a stock whose single share costs more than a position is skipped and its
+  share goes to the others. No stops. Corporate actions, stale holdings and costs follow `portfolio_accounting.Book`
+  and `realistic_cost_model.py`, as in the swing ledger.
+- **Fail-closed:** if a month-end target cannot be computed (missing prices or fundamentals, fewer than 400
+  eligible stocks, fewer than 20 passing the gate) nothing is traded; the next sessions of the month retry with the
+  same month-end data, up to five, then the month is skipped with the holdings kept. Telegram reports each
+  rebalance and each failure.
+- **Files:** `data/live_signals/monthly/` — `state.json` (cash, holdings, last session; the only file read back),
+  `positions.csv`, `equity_log.csv`, `trades.csv`, `targets.csv`, `events.csv`, `status.json`, and
+  `universe_symbols.txt`, which the nightly fundamentals refresh adds to its list so the gate has data for every
+  stock it looks at.
+- The Screener scraper falls back to a company's standalone page when its consolidated page leaves the headline
+  ratios blank (NETWEB, PAGEIND, SBILIFE and about 30 other large stocks had no fundamentals before 28 Nov 2026 and
+  so failed the quality gate in both accounts).
 
 ## Configuring
 
