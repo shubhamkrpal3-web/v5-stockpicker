@@ -1,0 +1,12 @@
+{
+ "run_on_utc": "2026-12-01",
+ "rules": "monthly-v5 (monthly_strategy.py, 2026-11-28)",
+ "processed": [],
+ "rebalanced": null,
+ "failure": null,
+ "note": "no new session after 2026-11-30",
+ "last_session": "20261130",
+ "inception": "20261130",
+ "holdings": 0,
+ "pending_retry": null
+}

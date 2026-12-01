@@ -2734,3 +2734,30 @@
 [2026-11-28 00:01:11] [450/500] ok=398 fail=52  elapsed=1.7m  ETA=0.2m
 [2026-11-28 00:01:18] [475/500] ok=420 fail=55  elapsed=1.8m  ETA=0.1m
 [2026-11-28 00:01:29] [500/500] ok=440 fail=60  elapsed=2.0m  ETA=0.0m
+[2026-12-01 06:40:17] [25/616] ok=25 fail=0  elapsed=0.9m  ETA=22.1m
+[2026-12-01 06:41:13] [50/616] ok=49 fail=1  elapsed=1.9m  ETA=21.3m
+[2026-12-01 06:42:18] [75/616] ok=73 fail=2  elapsed=3.0m  ETA=21.4m
+[2026-12-01 06:43:18] [100/616] ok=96 fail=4  elapsed=4.0m  ETA=20.4m
+[2026-12-01 06:44:12] [125/616] ok=121 fail=4  elapsed=4.9m  ETA=19.1m
+[2026-12-01 06:45:13] [150/616] ok=145 fail=5  elapsed=5.9m  ETA=18.2m
+[2026-12-01 06:46:11] [175/616] ok=169 fail=6  elapsed=6.8m  ETA=17.2m
+[2026-12-01 06:47:07] [200/616] ok=194 fail=6  elapsed=7.8m  ETA=16.2m
+[2026-12-01 06:48:07] [225/616] ok=219 fail=6  elapsed=8.8m  ETA=15.2m
+[2026-12-01 06:49:18] [250/616] ok=241 fail=9  elapsed=10.0m  ETA=14.6m
+[2026-12-01 06:49:57] GET https://www.screener.in/company/HEG/consolidated/ -> 404 (giving up)
+[2026-12-01 06:50:14] [275/616] ok=265 fail=10  elapsed=10.9m  ETA=13.5m
+[2026-12-01 06:51:15] [300/616] ok=290 fail=10  elapsed=11.9m  ETA=12.5m
+[2026-12-01 06:52:11] [325/616] ok=314 fail=11  elapsed=12.8m  ETA=11.5m
+[2026-12-01 06:53:11] [350/616] ok=337 fail=13  elapsed=13.8m  ETA=10.5m
+[2026-12-01 06:54:09] [375/616] ok=361 fail=14  elapsed=14.8m  ETA=9.5m
+[2026-12-01 06:54:24] GET https://www.screener.in/company/ICICIPRULI/consolidated/ -> 404 (giving up)
+[2026-12-01 06:55:09] [400/616] ok=383 fail=17  elapsed=15.8m  ETA=8.5m
+[2026-12-01 06:56:12] [425/616] ok=408 fail=17  elapsed=16.8m  ETA=7.6m
+[2026-12-01 06:56:20] GET https://www.screener.in/company/SETFGOLD/consolidated/ -> 404 (giving up)
+[2026-12-01 06:57:15] [450/616] ok=432 fail=18  elapsed=17.9m  ETA=6.6m
+[2026-12-01 06:58:15] [475/616] ok=457 fail=18  elapsed=18.9m  ETA=5.6m
+[2026-12-01 06:59:19] [500/616] ok=480 fail=20  elapsed=20.0m  ETA=4.6m
+[2026-12-01 07:00:13] [525/616] ok=505 fail=20  elapsed=20.9m  ETA=3.6m
+[2026-12-01 07:01:11] [550/616] ok=530 fail=20  elapsed=21.8m  ETA=2.6m
+[2026-12-01 07:02:07] [575/616] ok=555 fail=20  elapsed=22.8m  ETA=1.6m
+[2026-12-01 07:03:03] [600/616] ok=580 fail=20  elapsed=23.7m  ETA=0.6m
