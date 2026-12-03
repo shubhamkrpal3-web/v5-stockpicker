@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-02T14:37:12+00:00",
+  "checked_at": "2026-12-03T01:09:07+00:00",
   "expected_session": "20261202",
   "datasets": {
     "equity_eod": {
@@ -14,7 +14,7 @@
     },
     "macro": {
       "status": "FRESH",
-      "last": "20261202",
+      "last": "20261203",
       "lag_sessions": 0
     },
     "fno_summary": {
@@ -34,12 +34,12 @@
     },
     "corporate_actions": {
       "status": "FRESH",
-      "last": "20261202",
+      "last": "20261203",
       "lag_sessions": 0
     },
     "fundamentals": {
       "status": "FRESH",
-      "last": "20261202",
+      "last": "20261203",
       "lag_sessions": 0
     }
   }

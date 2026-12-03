@@ -1,0 +1,1 @@
+{"run_at": "2026-12-03T01:09:07+00:00", "phase": "pre_market", "type": "run", "steps": [{"step": "macro", "ok": true}, {"step": "fii_dii_cash", "ok": true}, {"step": "events_calendar", "ok": true}, {"step": "announcements", "ok": true}]}
