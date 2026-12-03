@@ -1,66 +1,16 @@
 {
- "run_on_utc": "2026-12-02",
+ "run_on_utc": "2026-12-03",
  "rules": "monthly-v5 (monthly_strategy.py, 2026-11-28)",
  "processed": [
-  "20261201",
-  "20261202"
+  "20261203"
  ],
- "rebalanced": {
-  "month_end": "20261130",
-  "executed": "20261201",
-  "counts": {
-   "universe": 500,
-   "etfs_removed": 189,
-   "no_fundamentals": 0,
-   "gate_pass": 230,
-   "scored": 230,
-   "kept": 0,
-   "gate_rejections": {
-    "ROCE >= 12": 182,
-    "D/E <= 1": 123,
-    "CFO last yr +": 90,
-    "Promoter drop <= 2pp": 39,
-    "MarketCap >= \u20b9500 Cr": 0,
-    "_fetched_ok": 0
-   }
-  },
-  "sold": [],
-  "bought": [
-   "ANANDRATHI",
-   "INDHOTEL",
-   "SHREEJISPG",
-   "TECHM",
-   "DRREDDY",
-   "NYKAA",
-   "SHYAMMETL",
-   "LALPATHLAB",
-   "AUROPHARMA",
-   "SONACOMS",
-   "AJANTPHARM",
-   "HCLTECH",
-   "IPCALAB",
-   "LAURUSLABS",
-   "PERSISTENT",
-   "HAL",
-   "ABDL",
-   "NAZARA",
-   "GESHIP"
-  ],
-  "trimmed": [],
-  "topped_up": [],
-  "skipped": [
-   [
-    "BOSCHLTD",
-    "one share (Rs 53,800.00) costs more than a position (Rs 9,970)"
-   ]
-  ]
- },
+ "rebalanced": null,
  "failure": null,
- "last_session": "20261202",
+ "last_session": "20261203",
  "inception": "20261130",
  "holdings": 19,
  "pending_retry": null,
- "equity": 199696.26,
- "return_pct": -0.152,
- "equity_date": "20261202"
+ "equity": 200457.31,
+ "return_pct": 0.229,
+ "equity_date": "20261203"
 }

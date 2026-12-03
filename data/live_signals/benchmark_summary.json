@@ -1,11 +1,11 @@
 {
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-03",
   "start_date": "2026-06-15",
-  "n_days": 105,
-  "portfolio_return_pct": 3.01,
-  "benchmark_return_pct": 5.08,
-  "excess_return_pct": -2.07,
-  "information_ratio": -0.54,
+  "n_days": 106,
+  "portfolio_return_pct": 2.77,
+  "benchmark_return_pct": 5.06,
+  "excess_return_pct": -2.28,
+  "information_ratio": -0.59,
   "beating_market": false,
   "status": "ok"
 }
