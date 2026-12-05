@@ -45,6 +45,23 @@ POSITIONS = pd.DataFrame([
 ])
 
 
+def markdown_ok(text: str) -> bool:
+    """Telegram legacy Markdown, as its parser reads it: a backslash escapes the next character outside code;
+    `code` takes everything literally; _italic_ and *bold* must close before the message ends."""
+    open_ent, i = None, 0
+    while i < len(text):
+        ch = text[i]
+        if open_ent == "`":
+            if ch == "`":
+                open_ent = None
+        elif ch == "\\":
+            i += 1
+        elif ch in "_*`":
+            open_ent = None if open_ent == ch else (ch if open_ent is None else open_ent)
+        i += 1
+    return open_ent is None
+
+
 class Window(unittest.TestCase):
     def test_catch_up_run_covers_every_session_since_the_previous_run(self):
         rep = er.collect(REALIZED, POSITIONS, EQUITY_LOG)
@@ -85,8 +102,15 @@ class Events(unittest.TestCase):
         self.assertIn("*Cash settled (2)* — not trade exits", self.msg)
         self.assertIn("• `FFF` — cash consideration ₹4,800.00 credited 02 Oct 2026", self.msg)
         self.assertIn("• `AAA` — dividend ₹50.00 credited 05 Oct 2026", self.msg)
-        self.assertIn("❌ `HINDALCO` — STOP_GAP_AT_OPEN at ₹970.00 on 02 Oct 2026  (-6.66% / ₹-346 / 9d)", self.msg)
+        self.assertIn("❌ `HINDALCO` — `STOP_GAP_AT_OPEN` at ₹970.00 on 02 Oct 2026  (-6.66% / ₹-346 / 9d)", self.msg)
         self.assertNotIn("Exit at next open", self.msg)
+
+    def test_message_is_valid_telegram_markdown(self):
+        # every '_', '*' and '`' entity opened is closed; an unescaped '_' in STOP_LOSS used to break this
+        self.assertTrue(markdown_ok(self.msg), self.msg)
+        rep = dict(self.rep, attention=[{"symbol": "X_Y", "what": "stale", "date": "20261002",
+                                        "detail": "unverified corporate action (merger_stock) *pending*"}])
+        self.assertTrue(markdown_ok(er.build_message(rep)))
 
     def test_newly_stale_or_locked_holdings_are_flagged(self):
         a = {(x["symbol"], x["what"], x["date"]) for x in self.rep["attention"]}

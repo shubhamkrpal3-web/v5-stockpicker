@@ -86,9 +86,13 @@ jobs:
               cat data/live_signals/monthly/universe_symbols.txt >> /tmp/symbols_today.txt
             fi
             awk 'NF && !seen[$0]++' /tmp/symbols_today.txt > /tmp/symbols_unique.txt
+            # Company figures change quarterly: re-fetch after 7 days, at most 300 pages a night. With a one-day
+            # expiry every page was re-fetched each night once runs drifted past 24 h apart (24 of 25 min, Dec 2026).
             python v5_modules/screener_scraper.py \
               --bootstrap /tmp/symbols_unique.txt \
-              --cache-dir data/fundamentals
+              --cache-dir data/fundamentals \
+              --ttl-hours 168 \
+              --max-fetches 300
           fi
 
       # IMPORTANT ORDER:

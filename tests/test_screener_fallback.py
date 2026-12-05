@@ -57,5 +57,24 @@ class Fallback(unittest.TestCase):
         self.assertIsNone(s.cache.get("ATHERENERG"))
 
 
+class NightlyLimit(unittest.TestCase):
+    def test_fresh_pages_are_kept_and_at_most_max_fetches_go_to_the_network(self):
+        tmp = tempfile.TemporaryDirectory()
+        s = ScreenerScraper(cache_dir=tmp.name, ttl_seconds=7 * 86400)
+        s.cache.put("FRESH", {"symbol": "FRESH", "_fetched_ok": True})
+        requested = []
+
+        def get(url):
+            requested.append(url)
+            return PAGE.format(mcap="1,000", roce="20")
+        s._get = get
+        res = s.bootstrap(["FRESH", "A", "B", "C", "D"], max_fetches=2)
+        self.assertEqual((res["fetched"], res["deferred"]), (2, 2))
+        self.assertEqual(requested, [ScreenerScraper.BASE.format("A"), ScreenerScraper.BASE.format("B")])
+        self.assertIsNone(s.cache.get("C"))                   # first in line next run
+        s.cache.db.close()
+        tmp.cleanup()
+
+
 if __name__ == "__main__":
     unittest.main()

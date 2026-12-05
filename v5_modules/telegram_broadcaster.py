@@ -77,6 +77,15 @@ def send(text: str, creds_path: Optional[str] = None, parse_mode: str = "Markdow
                 resp = r.json()
             except ValueError:
                 resp = {"ok": False, "error_code": r.status_code, "description": r.text[:200]}
+            if (not resp.get("ok") and r.status_code == 400 and payload.get("parse_mode")
+                    and "parse entities" in str(resp.get("description", ""))):
+                # The formatting was rejected (e.g. an unescaped '_'). Deliver the same words unformatted rather
+                # than lose the message: from 26 Nov to 4 Dec 2026 every nightly status with an exit failed so.
+                print(f"[WARN] Telegram rejected the formatting ({resp.get('description')}); resending as plain text",
+                      file=sys.stderr)
+                payload = {k: v for k, v in payload.items() if k != "parse_mode"}
+                last = resp
+                continue
             if resp.get("ok") or not (r.status_code == 429 or 500 <= r.status_code < 600):
                 return resp                      # delivered, or a definite client-side error (no point retrying)
             last = resp

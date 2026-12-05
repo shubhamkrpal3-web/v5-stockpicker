@@ -96,7 +96,7 @@ def main():
         lines.append(f"_Open:_ {n_open}  |  _NAV:_ {_fmt_inr(nav)}  |  _Regime:_ `{regime_state}`")
         if other_lines:
             lines.append("_Also active (not open):_")
-            lines += [f"• {line}" for line in other_lines]
+            lines += [f"• {exit_report.esc(line)}" for line in other_lines]
     elif n_open == 0 and nav == 0 and not other_lines:
         # Pre-paper-trading heartbeat (no positions yet)
         lines.append(f"✓ *V5 daily refresh OK* — {today_str}")
@@ -114,10 +114,10 @@ def main():
         lines.append(f"_Total realized:_ ₹{realized_total:+,.0f}   _Regime:_ `{regime_state}`")
         if symbols_preview:
             lines.append("")
-            lines.append(f"_Holdings:_ {symbols_preview}")
+            lines.append(f"_Holdings:_ {exit_report.esc(symbols_preview)}")
         if other_lines:
             lines.append("_Also active (not open):_")
-            lines += [f"• {line}" for line in other_lines]
+            lines += [f"• {exit_report.esc(line)}" for line in other_lines]
         lines.append("")
         if rep and not rep["window"]["already_reported"]:
             lines.append(f"_No exits, cash settlements or newly stale/locked holdings ({exit_report.coverage(rep)})._")

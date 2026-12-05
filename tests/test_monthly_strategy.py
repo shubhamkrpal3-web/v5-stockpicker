@@ -177,9 +177,23 @@ class Rebalance(unittest.TestCase):
         self.assertEqual(qty["LEAVER"], 0)
         self.assertEqual(qty["KEEP_OK"], 110)                # within 5% of the target value: not traded
         self.assertEqual(qty["KEEP_BIG"], 140 - int((140 * 100 - tgt) // 100))
-        self.assertEqual(qty["NEW"], int(tgt // 100))
+        self.assertEqual(qty["NEW"], round(tgt / 100))                # nearest share once the cash allows
         self.assertGreaterEqual(b.cash, 0)
         self.assertEqual(skipped, [])
+
+    def test_leftover_cash_rounds_an_expensive_holding_to_the_nearest_share(self):
+        d = "20270101"
+        names = ["PRICEY"] + [f"F{i:02d}" for i in range(19)]
+        bars = {(s, d): (700.0,) * 4 for s in names}
+        bars[("PRICEY", d)] = (6_000.0,) * 4                  # target ~Rs 9,970: 1 share is 60% of it, 2 shares 120%
+        b = book_with(bars, 200_000.0)
+        buys, skipped = [], []
+        mp.rebalance(b, d, names, b.bar, buys, skipped)
+        qty = {s: sum(h.qty for h in b.active() if h.symbol == s) for s in names}
+        self.assertEqual(qty["PRICEY"], 2)
+        self.assertTrue(all(qty[f"F{i:02d}"] == 14 for i in range(19)))     # 14 x 700 = 9,800: already the nearest
+        self.assertEqual([r["REASON"] for r in buys].count("ROUND_TO_NEAREST_SHARE"), 1)
+        self.assertGreaterEqual(b.cash, 0)
 
     def test_a_name_priced_above_the_position_size_is_skipped(self):
         d = "20270101"
@@ -226,8 +240,8 @@ class PaperAccount(unittest.TestCase):
         buys = trades[trades["SIDE"] == "BUY"]
         px = self.C.loc["2026-12-01"]
         self.assertTrue(np.allclose(buys["PRICE"], [px[s] for s in buys["SYMBOL"]]))   # filled at that close
-        w = buys["VALUE"] / 200_000
-        self.assertTrue(((w > 0.045) & (w <= 0.05)).all())
+        w = buys.groupby("SYMBOL")["VALUE"].sum() / 200_000
+        self.assertTrue(((w > 0.045) & (w <= 0.051)).all())                    # equal weight to the nearest share
         eq = pd.read_csv(self.out / "equity_log.csv")
         self.assertEqual(list(eq["DATE"].astype(str)), ["20261201", "20261202", "20261203", "20261204"])
         self.assertGreater(state["cash"], 0)

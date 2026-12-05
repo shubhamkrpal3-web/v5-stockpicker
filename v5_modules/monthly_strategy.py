@@ -145,7 +145,8 @@ def compute_target(t, W: dict, fdf: pd.DataFrame, held=(), fetched_ok: set | Non
     detail = pd.DataFrame({"SYMBOL": names, "RANK": [int(rank[s]) for s in names],
                            "SCORE": [round(float(sc[s]), 6) for s in names],
                            "KEPT": [s in set(held) for s in names]})
-    counts = {"universe": int(len(elig)), "etfs_removed": int(len(etfs & set(C.columns))),
+    removed = len(etfs & set(universe(t, C, RC, ind, (), TOP_UNIVERSE)))   # ETFs that would have made the top 500
+    counts = {"universe": int(len(elig)), "etfs_removed": int(removed),
               "no_fundamentals": int(sum(1 for s in elig if s not in fetched_ok)),
               "gate_pass": int(len(elig_g)), "scored": int(len(sc)), "kept": int(detail["KEPT"].sum()),
               "gate_rejections": gstats.get("rejection_breakdown", {}), "universe_list": list(elig)}

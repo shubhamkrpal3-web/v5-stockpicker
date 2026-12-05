@@ -160,6 +160,23 @@ def rebalance(book: Book, d: str, names: list, bar, buys: list, skipped: list) -
         buys.append({"DATE": d, "SIDE": "BUY", "SYMBOL": s, "QTY": h.qty, "PRICE": px, "VALUE": h.qty * px,
                      "COST": h.cost_basis - h.qty * px, "REASON": "TOP_UP_TO_EQUAL_WEIGHT" if held else "NEW_IN_TARGET",
                      "PNL": None, "HID": h.hid})
+    # 4. Whole shares leave cash idle: one Rs 6,290 share is only 60% of a Rs 10,500 position (PERSISTENT and HAL
+    #    on 1 Dec 2026 left 8.5% of the account in cash). With what is left, round holdings to the nearest share,
+    #    the largest rupee shortfall first, while the cash lasts.
+    #    Only names bought in step 3: a kept holding inside the band stays untouched.
+    def shortfall(s):
+        return tgt - sum(h.qty for h in book.active() if h.symbol == s and h.kind == "shares" and h.state == OPEN) * closes[s]
+    bought = {r["SYMBOL"] for r in buys if r["DATE"] == d}
+    for s in sorted((s for s in names if s in bought), key=shortfall, reverse=True):
+        px = closes[s]
+        if shortfall(s) <= px / 2:
+            continue
+        h = book.open_position(s, d, 1, px, None, regime="monthly", stop=0.0)
+        if h is None:
+            continue                                             # not enough cash for this one; a cheaper one may fit
+        h.origin = "monthly:round-up"
+        buys.append({"DATE": d, "SIDE": "BUY", "SYMBOL": s, "QTY": h.qty, "PRICE": px, "VALUE": h.qty * px,
+                     "COST": h.cost_basis - h.qty * px, "REASON": "ROUND_TO_NEAREST_SHARE", "PNL": None, "HID": h.hid})
 
 
 def run(args, market=None, wide=None, fundamentals=None) -> dict:

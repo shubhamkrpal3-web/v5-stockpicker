@@ -392,11 +392,18 @@ class ScreenerScraper:
             self.cache.put(symbol, data)
         return data
 
-    def bootstrap(self, symbols: list, force_refresh: bool = False, log_every: int = 25):
-        """Fetch every symbol in the list. Returns a summary dict."""
-        ok = fail = cached = 0
+    def bootstrap(self, symbols: list, force_refresh: bool = False, log_every: int = 25, max_fetches: int = 0):
+        """Fetch every symbol in the list whose cached data is missing or older than the TTL. With max_fetches,
+        at most that many symbols go to the network in one run; the rest keep their cached data and are first in
+        line next run (the nightly step has a time limit). Returns a summary dict."""
+        ok = fail = net = deferred = 0
         t0 = time.time()
         for i, s in enumerate(symbols, 1):
+            needs = force_refresh or self.cache.get(s.upper().strip()) is None
+            if needs and max_fetches and net >= max_fetches:
+                deferred += 1
+                continue
+            net += int(needs)
             d = self.fetch(s, force_refresh=force_refresh)
             if d.get("_fetched_ok"):
                 ok += 1
@@ -405,10 +412,11 @@ class ScreenerScraper:
             if i % log_every == 0:
                 elapsed = time.time() - t0
                 eta = elapsed / i * (len(symbols) - i)
-                msg = f"[{i}/{len(symbols)}] ok={ok} fail={fail}  elapsed={elapsed/60:.1f}m  ETA={eta/60:.1f}m"
+                msg = (f"[{i}/{len(symbols)}] ok={ok} fail={fail} fetched={net} deferred={deferred}  "
+                       f"elapsed={elapsed/60:.1f}m  ETA={eta/60:.1f}m")
                 print(msg, flush=True)
                 self._log(msg)
-        return {"ok": ok, "fail": fail, "total": len(symbols),
+        return {"ok": ok, "fail": fail, "fetched": net, "deferred": deferred, "total": len(symbols),
                 "elapsed_minutes": (time.time() - t0) / 60}
 
 
@@ -418,8 +426,12 @@ def main():
     ap.add_argument("--one", help="Fetch a single symbol and print its data.")
     ap.add_argument("--cache-dir", default="./fundamentals_cache")
     ap.add_argument("--force", action="store_true", help="Ignore cache, re-fetch.")
+    ap.add_argument("--ttl-hours", type=float, default=24.0,
+                    help="re-fetch a symbol whose cached data is older than this (default 24)")
+    ap.add_argument("--max-fetches", type=int, default=0,
+                    help="at most this many symbols go to the network per run (0 = no limit)")
     args = ap.parse_args()
-    sc = ScreenerScraper(cache_dir=args.cache_dir)
+    sc = ScreenerScraper(cache_dir=args.cache_dir, ttl_seconds=int(args.ttl_hours * 3600))
     if args.one:
         d = sc.fetch(args.one, force_refresh=args.force)
         print(json.dumps(d, indent=2, default=str))
@@ -428,7 +440,7 @@ def main():
         with open(args.bootstrap) as f:
             syms = [ln.strip().upper() for ln in f if ln.strip() and not ln.startswith("#")]
         print(f"Bootstrapping {len(syms)} symbols...")
-        res = sc.bootstrap(syms, force_refresh=args.force)
+        res = sc.bootstrap(syms, force_refresh=args.force, max_fetches=args.max_fetches)
         print("Done:", res)
         return
     ap.print_help()

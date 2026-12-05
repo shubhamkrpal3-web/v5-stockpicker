@@ -158,6 +158,21 @@ def coverage(rep: dict) -> str:
     return span + (f" ({'; '.join(extra)})" if extra else "")
 
 
+def esc(text) -> str:
+    """Free text made safe for Telegram's (legacy) Markdown: '_', '*', '`' and '[' are escaped. Unescaped, an
+    underscore in a reason code such as STOP_LOSS opens an italic entity that never closes, and Telegram rejects
+    the whole message (the nightly status failed this way from 26 Nov to 4 Dec 2026)."""
+    s = str(text)
+    for ch in ("\\", "_", "*", "`", "["):
+        s = s.replace(ch, "\\" + ch)
+    return s
+
+
+def code(text) -> str:
+    """Inline code (a symbol or a reason code); nothing inside it is parsed as Markdown."""
+    return "`" + str(text).replace("`", "'") + "`"
+
+
 def lines(rep: dict) -> list[str]:
     """Message lines (Telegram Markdown) for the exit part of a report."""
     out = [f"_Covers {coverage(rep)}._", ""]
@@ -174,7 +189,7 @@ def lines(rep: dict) -> list[str]:
             mark = "✅" if pnl == pnl and pnl > 0 else "❌" if pnl == pnl and pnl < 0 else "➖"
             detail = (([f"{pct * 100:+.2f}%"] if pct == pct else []) + ([f"₹{pnl:+,.0f}"] if pnl == pnl else [])
                       + ([f"{int(days)}d"] if days == days else []))
-            out.append(f"{mark} `{r.symbol}` — {r.xreason} at ₹{px:,.2f} on {_d(r.xdate)}"
+            out.append(f"{mark} {code(r.symbol)} — {code(r.xreason)} at ₹{px:,.2f} on {_d(r.xdate)}"
                        + (f"  ({' / '.join(detail)})" if detail else ""))
         out.append(f"_Trade exits P&L:_ ₹{total:+,.0f}")
         out.append("")
@@ -183,14 +198,14 @@ def lines(rep: dict) -> list[str]:
         out.append(f"*Cash settled ({len(c)})* — not trade exits")
         for r in c.itertuples(index=False):
             amt = f"₹{r.amount:,.2f}" if r.amount is not None and r.amount == r.amount else "amount not in ledger rows"
-            out.append(f"• `{r.symbol}` — {CASH_REASONS[r.xreason]} {amt} credited {_d(r.xdate)}")
+            out.append(f"• {code(r.symbol)} — {esc(CASH_REASONS[r.xreason])} {amt} credited {_d(r.xdate)}")
         out.append("")
     a = rep["attention"]
     if a:
         out.append(f"*Needs attention ({len(a)})*")
         for x in a:
             verb = "became stale" if x["what"] == "stale" else "locked for an exit offer"
-            out.append(f"• `{x['symbol']}` {verb} on {_d(x['date'])} — {x['detail']}")
+            out.append(f"• {code(x['symbol'])} {verb} on {_d(x['date'])} — {esc(x['detail'])}")
         out.append("")
     return out
 

@@ -52,6 +52,17 @@ class TelegramSend(unittest.TestCase):
         resp, sleep = self.send(post)
         self.assertEqual((post.call_count, sleep.call_count, resp["error_code"]), (1, 0, 400))
 
+    def test_rejected_formatting_is_resent_as_plain_text(self):
+        bad = _Resp(400, {"ok": False, "error_code": 400,
+                          "description": "Bad Request: can't parse entities: Can't find end of the entity starting at byte offset 346"})
+        post = mock.Mock(side_effect=[bad, _Resp(200, {"ok": True, "result": {}})])
+        resp, sleep = self.send(post)
+        self.assertTrue(resp["ok"])
+        self.assertEqual(post.call_args_list[0].kwargs["json"]["parse_mode"], "Markdown")
+        self.assertNotIn("parse_mode", post.call_args_list[1].kwargs["json"])     # same text, no formatting
+        self.assertEqual(post.call_args_list[1].kwargs["json"]["text"], "hello")
+        self.assertEqual(sleep.call_count, 0)
+
     def test_non_json_body_is_reported(self):
         post = mock.Mock(return_value=_Resp(502, None, text="<html>bad gateway</html>"))
         resp, _ = self.send(post, retries=2)
