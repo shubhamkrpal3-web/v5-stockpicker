@@ -134,6 +134,21 @@ class EmailLogin(unittest.TestCase):
         self.assertEqual(ssl_cls.call_args.kwargs.get("timeout"), 60)
         server.send_message.assert_not_called()
 
+    def test_spaces_and_line_breaks_are_removed_from_the_app_password(self):
+        patch, server = self.smtp()
+        env = dict(self.ENV, EMAIL_FROM=" from@example.com\n", GMAIL_APP_PASSWORD="abcd efgh ijkl mnop\n")
+        with mock.patch.dict("os.environ", env), patch:
+            email_sender.send_email("subject", "body")
+        server.login.assert_called_once_with("from@example.com", "abcdefghijklmnop")
+
+    def test_refusal_says_what_shape_the_secret_has_without_showing_it(self):
+        patch, _ = self.smtp(smtplib.SMTPServerDisconnected("Connection unexpectedly closed"))
+        with mock.patch.dict("os.environ", dict(self.ENV, GMAIL_APP_PASSWORD="abcd efgh ijkl mnop")), patch:
+            with self.assertRaises(SystemExit) as cm:
+                email_sender.send_email("subject", "body")
+        self.assertIn("16 letters", str(cm.exception.code))
+        self.assertNotIn("abcd", str(cm.exception.code))
+
     def test_successful_send(self):
         patch, server = self.smtp()
         with mock.patch.dict("os.environ", self.ENV), patch:

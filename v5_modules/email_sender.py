@@ -38,9 +38,11 @@ from pathlib import Path
 
 def send_email(subject: str, body: str, attachment_path: str | None = None,
                from_addr: str | None = None, to_addr: str | None = None) -> None:
-    from_addr = from_addr or os.environ.get("EMAIL_FROM")
-    to_addr = to_addr or os.environ.get("EMAIL_TO")
-    password = os.environ.get("GMAIL_APP_PASSWORD")
+    from_addr = (from_addr or os.environ.get("EMAIL_FROM") or "").strip()
+    to_addr = (to_addr or os.environ.get("EMAIL_TO") or "").strip()
+    # Google shows an app password as 'abcd efgh ijkl mnop'. The spaces (or a line break pasted with it into the
+    # secret) are not part of it, and Gmail rejects the login if they are sent.
+    password = "".join((os.environ.get("GMAIL_APP_PASSWORD") or "").split())
     if not from_addr or not to_addr or not password:
         raise RuntimeError(
             "Missing EMAIL_FROM / EMAIL_TO / GMAIL_APP_PASSWORD env vars."
@@ -71,12 +73,16 @@ def send_email(subject: str, body: str, attachment_path: str | None = None,
         try:
             server.login(from_addr, password)
         except (smtplib.SMTPAuthenticationError, smtplib.SMTPServerDisconnected) as e:
-            # 2026-11-16 onwards: Gmail closed the connection at AUTH on every run
+            # 2026-11-16 onwards: Gmail closed the connection at AUTH on every run. Closing the connection is how
+            # Gmail answers a wrong address/app-password pair (checked 2026-12-05 with a deliberately false login).
+            shape = ("16 letters" if len(password) == 16 and password.isalpha()
+                     else f"{len(password)} characters, not the 16 letters of an app password")
             raise SystemExit(
-                f"[ERROR] Gmail refused the login for {from_addr} ({type(e).__name__}: {e}). The app password in "
-                "the GMAIL_APP_PASSWORD secret was probably revoked (it is revoked when the Google account "
-                "password changes) or Google blocked the sign-in: check the account's security alerts, create a "
-                "new app password and update the secret.") from e
+                f"[ERROR] Gmail refused the login for {from_addr} ({type(e).__name__}: {e}): it does not accept this "
+                f"address with this app password (GMAIL_APP_PASSWORD holds {shape}, spaces removed). The app "
+                "password must be created on the same Google account as EMAIL_FROM, with 2-Step Verification on, "
+                "and is revoked when that account's password changes. Check the pair with v5_modules/check_gmail_login.py, "
+                "then update the repository secret (Settings > Secrets and variables > Actions).") from e
         server.send_message(msg)
     print(f"[INFO] Email sent to {to_addr} (subject: {subject})")
 
