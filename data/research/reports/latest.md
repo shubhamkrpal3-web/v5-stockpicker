@@ -1,15 +1,15 @@
-# Pre-market brief — 2026-12-04 09:08 IST
+# Pre-market brief — 2026-12-07 17:40 IST
 
 > Decision support only. No orders are placed.
 
 ## Overnight global markets (last two closes)
 
-- SPX: 7,405.98 (+0.06%) as of 2026-12-03
-- BRENT: 89.58 (-6.03%) as of 2026-12-03
-- GOLD_USD: 3,719.20 (+1.08%) as of 2026-12-03
-- USDINR: 92.94 (-0.05%) as of 2026-12-04
-- US10Y: 5.08 (-0.00 bp) as of 2026-12-03
-- DXY: 105.05 (+0.20%) as of 2026-12-03
+- SPX: 7,297.07 (-1.47%) as of 2026-12-04
+- BRENT: 91.82 (+0.21%) as of 2026-12-07
+- GOLD_USD: 3,785.90 (+0.07%) as of 2026-12-07
+- USDINR: 92.71 (+0.50%) as of 2026-12-07
+- US10Y: 5.02 (-5.40 bp) as of 2026-12-04
+- DXY: 104.62 (-0.26%) as of 2026-12-07
 
 Measured lead relationships (global move on day t-1 vs Nifty 500 on day t):
 
@@ -25,11 +25,11 @@ No approved ideas to re-check.
 
 ## Data quality
 
-- equity_eod: FRESH (last 20261203)
-- indices: FRESH (last 20261203)
-- macro: FRESH (last 20261204)
-- fno_summary: FRESH (last 20261203)
-- participant_oi: FRESH (last 20261203)
-- fii_dii_cash: STALE (last 20261202)
-- corporate_actions: FRESH (last 20261204)
-- fundamentals: FRESH (last 20261204)
+- equity_eod: STALE (last 20261204)
+- indices: STALE (last 20261203)
+- macro: FRESH (last 20261207)
+- fno_summary: STALE (last 20261203)
+- participant_oi: STALE (last 20261203)
+- fii_dii_cash: STALE (last 20261204)
+- corporate_actions: FRESH (last 20261207)
+- fundamentals: FRESH (last 20261207)
