@@ -1,206 +1,206 @@
 {
-  "as_of": "2026-12-07",
-  "built_at": "2026-12-08T05:47:53+00:00",
+  "as_of": "2026-12-08",
+  "built_at": "2026-12-09T02:54:08+00:00",
   "broad": {
     "index_source": "NSE Nifty 500",
     "regime": "RISK_NEU",
     "trend": {
-      "close": 24236.9,
-      "sma200": 22983.596,
+      "close": 24287.6,
+      "sma200": 22985.48625,
       "above_200dma": true,
-      "sma50_slope_20d": 0.0020706166657131764
+      "sma50_slope_20d": 0.0031535222848204647
     },
     "volatility": {
-      "realized_20d": 0.1534339795747395,
-      "india_vix": 14.96,
+      "realized_20d": 0.14265295485986662,
+      "india_vix": 14.43,
       "vix_1y_percentile": null,
       "state": "high_vol"
     },
-    "breadth_above_50dma": 0.49190751445086706,
-    "liquidity_turnover_vs_120d": 1.0525460390989938,
-    "risk_appetite_z": 0.351,
+    "breadth_above_50dma": 0.5109826589595375,
+    "liquidity_turnover_vs_120d": 1.0481421091258563,
+    "risk_appetite_z": 0.391,
     "risk_appetite_components": {
-      "inr_strength_20d": 1.341,
-      "fii_index_futures_long_share": -0.537,
-      "breadth": 0.25
+      "inr_strength_20d": 1.286,
+      "fii_index_futures_long_share": -0.465,
+      "breadth": 0.351
     },
     "flows_latest": {
-      "date": "2026-12-07",
-      "fii_net_cr": 683.64,
-      "dii_net_cr": 3344.6,
-      "history_sessions": 11
+      "date": "2026-12-08",
+      "fii_net_cr": -10230.39,
+      "dii_net_cr": 14879.4,
+      "history_sessions": 12
     },
     "valuation": {
-      "nifty500_pe": 22.64,
+      "nifty500_pe": 22.69,
       "pe_percentile_since": "2017-01-02",
-      "pe_percentile": 0.14628099173553719
+      "pe_percentile": 0.15406856670797192
     }
   },
   "sectors": {
     "Automobile and Auto Components": {
       "members": 38,
-      "rs_vs_n500_63d": -0.05920452452152025,
+      "rs_vs_n500_63d": -0.03608061004585217,
       "above_200dma": true,
-      "breadth_above_50dma": 0.7105263157894737,
-      "vol_63d": 0.18751709774776743,
-      "rs_rank": 10
+      "breadth_above_50dma": 0.7631578947368421,
+      "vol_63d": 0.18872477353736375,
+      "rs_rank": 6
     },
     "Capital Goods": {
       "members": 62,
-      "rs_vs_n500_63d": -0.12190230664148427,
-      "above_200dma": false,
-      "breadth_above_50dma": 0.3709677419354839,
-      "vol_63d": 0.2219952331346829,
-      "rs_rank": 15
+      "rs_vs_n500_63d": -0.1181918925590616,
+      "above_200dma": true,
+      "breadth_above_50dma": 0.41935483870967744,
+      "vol_63d": 0.22081014574861127,
+      "rs_rank": 16
     },
     "Chemicals": {
       "members": 26,
-      "rs_vs_n500_63d": -0.11571152071439172,
+      "rs_vs_n500_63d": -0.0969148571794447,
       "above_200dma": false,
-      "breadth_above_50dma": 0.5384615384615384,
-      "vol_63d": 0.18307135961486298,
-      "rs_rank": 14
+      "breadth_above_50dma": 0.5769230769230769,
+      "vol_63d": 0.18477102353453814,
+      "rs_rank": 13
     },
     "Construction": {
       "members": 13,
-      "rs_vs_n500_63d": -0.1461799076763789,
+      "rs_vs_n500_63d": -0.14697954684429737,
       "above_200dma": false,
-      "breadth_above_50dma": 0.3076923076923077,
-      "vol_63d": 0.23124282441140126,
+      "breadth_above_50dma": 0.38461538461538464,
+      "vol_63d": 0.22897027509070317,
       "rs_rank": 18
     },
     "Construction Materials": {
       "members": 11,
-      "rs_vs_n500_63d": -0.09977084112343626,
+      "rs_vs_n500_63d": -0.09096760323623287,
       "above_200dma": false,
-      "breadth_above_50dma": 0.5454545454545454,
-      "vol_63d": 0.2066910318231058,
+      "breadth_above_50dma": 0.7272727272727273,
+      "vol_63d": 0.20669658369058677,
       "rs_rank": 12
     },
     "Consumer Durables": {
       "members": 16,
-      "rs_vs_n500_63d": -0.12728897988930943,
+      "rs_vs_n500_63d": -0.11007465855500997,
       "above_200dma": false,
-      "breadth_above_50dma": 0.6875,
-      "vol_63d": 0.2355127172169119,
-      "rs_rank": 16
+      "breadth_above_50dma": 0.625,
+      "vol_63d": 0.23673144444039532,
+      "rs_rank": 15
     },
     "Consumer Services": {
       "members": 29,
-      "rs_vs_n500_63d": -0.0500960303684197,
+      "rs_vs_n500_63d": -0.04621171406947533,
       "above_200dma": true,
       "breadth_above_50dma": 0.6551724137931034,
-      "vol_63d": 0.17304424962534856,
+      "vol_63d": 0.1727996990698195,
       "rs_rank": 9
     },
     "Fast Moving Consumer Goods": {
       "members": 28,
-      "rs_vs_n500_63d": -0.03838725162172407,
+      "rs_vs_n500_63d": -0.03329138142115551,
       "above_200dma": true,
       "breadth_above_50dma": 0.8214285714285714,
-      "vol_63d": 0.16692805100106906,
+      "vol_63d": 0.167004344814461,
       "rs_rank": 5
     },
     "Financial Services": {
       "members": 101,
-      "rs_vs_n500_63d": -0.08469838851832567,
+      "rs_vs_n500_63d": -0.08311268084575207,
       "above_200dma": true,
       "breadth_above_50dma": 0.5841584158415841,
-      "vol_63d": 0.1769394312722348,
+      "vol_63d": 0.17605698229943403,
       "rs_rank": 11
     },
     "Healthcare": {
       "members": 49,
-      "rs_vs_n500_63d": 0.010657833479148282,
+      "rs_vs_n500_63d": 0.014302853396868764,
       "above_200dma": true,
       "breadth_above_50dma": 0.8163265306122449,
-      "vol_63d": 0.15216465096385276,
+      "vol_63d": 0.15221211260864073,
       "rs_rank": 2
     },
     "Information Technology": {
       "members": 27,
-      "rs_vs_n500_63d": -0.05003372046854171,
+      "rs_vs_n500_63d": -0.032293382516414004,
       "above_200dma": true,
-      "breadth_above_50dma": 0.6666666666666666,
-      "vol_63d": 0.1905308808110934,
-      "rs_rank": 8
+      "breadth_above_50dma": 0.7037037037037037,
+      "vol_63d": 0.19026433243833624,
+      "rs_rank": 4
     },
     "Media Entertainment & Publication": {
       "members": 4,
-      "rs_vs_n500_63d": 0.13133255063607674,
+      "rs_vs_n500_63d": 0.0984536052712246,
       "above_200dma": true,
       "breadth_above_50dma": 0.75,
-      "vol_63d": 0.3364519096994294,
+      "vol_63d": 0.3357788082817104,
       "rs_rank": 1
     },
     "Metals & Mining": {
       "members": 18,
-      "rs_vs_n500_63d": -0.16990831685910657,
+      "rs_vs_n500_63d": -0.15730827713577678,
       "above_200dma": false,
-      "breadth_above_50dma": 0.2222222222222222,
-      "vol_63d": 0.2126121140275147,
+      "breadth_above_50dma": 0.2777777777777778,
+      "vol_63d": 0.2129483405742094,
       "rs_rank": 19
     },
     "Oil Gas & Consumable Fuels": {
       "members": 17,
-      "rs_vs_n500_63d": -0.04834818115870099,
+      "rs_vs_n500_63d": -0.03952333049240009,
       "above_200dma": true,
-      "breadth_above_50dma": 0.47058823529411764,
-      "vol_63d": 0.16189913695220032,
+      "breadth_above_50dma": 0.5294117647058824,
+      "vol_63d": 0.16190512432593196,
       "rs_rank": 7
     },
     "Power": {
       "members": 17,
-      "rs_vs_n500_63d": -0.13459831921274545,
+      "rs_vs_n500_63d": -0.13203731736067736,
       "above_200dma": false,
-      "breadth_above_50dma": 0.17647058823529413,
-      "vol_63d": 0.20779678764553097,
+      "breadth_above_50dma": 0.23529411764705882,
+      "vol_63d": 0.2076889302906543,
       "rs_rank": 17
     },
     "Realty": {
       "members": 11,
-      "rs_vs_n500_63d": -0.039973651044157954,
+      "rs_vs_n500_63d": -0.04653755016618044,
       "above_200dma": true,
       "breadth_above_50dma": 0.9090909090909091,
-      "vol_63d": 0.2653810819482148,
-      "rs_rank": 6
+      "vol_63d": 0.2588601246069067,
+      "rs_rank": 10
     },
     "Services": {
       "members": 14,
-      "rs_vs_n500_63d": -0.03530525801223128,
+      "rs_vs_n500_63d": -0.042885605429333395,
       "above_200dma": true,
       "breadth_above_50dma": 0.6428571428571429,
-      "vol_63d": 0.16577459701211683,
-      "rs_rank": 4
+      "vol_63d": 0.1656818237494493,
+      "rs_rank": 8
     },
     "Telecommunication": {
       "members": 10,
-      "rs_vs_n500_63d": -0.11033657491412951,
+      "rs_vs_n500_63d": -0.10811733345211505,
       "above_200dma": false,
       "breadth_above_50dma": 0.4,
-      "vol_63d": 0.206123577194505,
-      "rs_rank": 13
+      "vol_63d": 0.20649374212419497,
+      "rs_rank": 14
     },
     "Textiles": {
       "members": 5,
-      "rs_vs_n500_63d": -0.016003086585819393,
+      "rs_vs_n500_63d": 0.001815430991756406,
       "above_200dma": true,
       "breadth_above_50dma": 0.8,
-      "vol_63d": 0.23499804325750226,
+      "vol_63d": 0.2355182449058029,
       "rs_rank": 3
     }
   },
   "macro_relationships": {
     "gold_inr": {
-      "n": 2257,
+      "n": 2258,
       "since": "2017-01-04",
       "corr": 0.021,
       "ci95": [
         -0.02,
         0.062
       ],
-      "corr_126d": 0.045,
-      "beta_126d": 0.0211,
+      "corr_126d": 0.048,
+      "beta_126d": 0.0221,
       "corr_126d_range_3y": [
         -0.254,
         0.29
@@ -208,8 +208,8 @@
       "sign_agreement": 0.52,
       "by_regime": {
         "RISK_NEU": {
-          "corr": 0.032,
-          "n": 870
+          "corr": 0.031,
+          "n": 871
         },
         "RISK_OFF": {
           "corr": 0.032,
@@ -222,8 +222,8 @@
       },
       "by_volatility": {
         "high_vol": {
-          "corr": 0.032,
-          "n": 1121
+          "corr": 0.031,
+          "n": 1122
         },
         "low_vol": {
           "corr": -0.007,
@@ -256,24 +256,24 @@
       "note": "use lead_lag; same-day value overlaps hours after the Indian close"
     },
     "gsec_10y_index": {
-      "n": 2415,
+      "n": 2416,
       "since": "2017-01-03",
       "corr": 0.097,
       "ci95": [
         0.058,
         0.137
       ],
-      "corr_126d": 0.526,
-      "beta_126d": 1.8245,
+      "corr_126d": 0.522,
+      "beta_126d": 1.8113,
       "corr_126d_range_3y": [
-        -0.067,
+        -0.005,
         0.649
       ],
       "sign_agreement": 0.74,
       "by_regime": {
         "RISK_NEU": {
           "corr": 0.077,
-          "n": 931
+          "n": 932
         },
         "RISK_OFF": {
           "corr": 0.136,
@@ -287,7 +287,7 @@
       "by_volatility": {
         "high_vol": {
           "corr": 0.112,
-          "n": 1193
+          "n": 1194
         },
         "low_vol": {
           "corr": 0.07,
@@ -319,15 +319,15 @@
       "label": "moderate"
     },
     "usdinr": {
-      "n": 2405,
+      "n": 2406,
       "since": "2017-01-03",
       "corr": -0.104,
       "ci95": [
         -0.144,
         -0.065
       ],
-      "corr_126d": -0.026,
-      "beta_126d": -0.0413,
+      "corr_126d": -0.025,
+      "beta_126d": -0.0387,
       "corr_126d_range_3y": [
         -0.442,
         0.278
@@ -336,7 +336,7 @@
       "by_regime": {
         "RISK_NEU": {
           "corr": -0.118,
-          "n": 925
+          "n": 926
         },
         "RISK_OFF": {
           "corr": -0.078,
@@ -350,7 +350,7 @@
       "by_volatility": {
         "high_vol": {
           "corr": -0.093,
-          "n": 1189
+          "n": 1190
         },
         "low_vol": {
           "corr": -0.145,
@@ -359,11 +359,11 @@
       },
       "lead_lag": {
         "1": {
-          "corr": 0.013,
+          "corr": 0.014,
           "significant": false
         },
         "2": {
-          "corr": -0.036,
+          "corr": -0.037,
           "significant": false
         },
         "3": {
@@ -383,15 +383,15 @@
       "note": "use lead_lag; same-day value overlaps hours after the Indian close"
     },
     "brent": {
-      "n": 2259,
+      "n": 2260,
       "since": "2017-01-04",
       "corr": 0.058,
       "ci95": [
         0.017,
         0.099
       ],
-      "corr_126d": -0.268,
-      "beta_126d": -0.0624,
+      "corr_126d": -0.267,
+      "beta_126d": -0.0613,
       "corr_126d_range_3y": [
         -0.409,
         0.154
@@ -400,7 +400,7 @@
       "by_regime": {
         "RISK_NEU": {
           "corr": 0.072,
-          "n": 872
+          "n": 873
         },
         "RISK_OFF": {
           "corr": 0.052,
@@ -414,7 +414,7 @@
       "by_volatility": {
         "high_vol": {
           "corr": 0.065,
-          "n": 1121
+          "n": 1122
         },
         "low_vol": {
           "corr": 0.035,
@@ -447,15 +447,15 @@
       "note": "use lead_lag; same-day value overlaps hours after the Indian close"
     },
     "us10y_bp": {
-      "n": 2251,
+      "n": 2252,
       "since": "2017-01-04",
       "corr": 0.067,
       "ci95": [
         0.026,
         0.108
       ],
-      "corr_126d": -0.211,
-      "beta_126d": -0.0004,
+      "corr_126d": -0.181,
+      "beta_126d": -0.0003,
       "corr_126d_range_3y": [
         -0.211,
         0.157
@@ -464,7 +464,7 @@
       "by_regime": {
         "RISK_NEU": {
           "corr": -0.01,
-          "n": 870
+          "n": 871
         },
         "RISK_OFF": {
           "corr": 0.136,
@@ -478,7 +478,7 @@
       "by_volatility": {
         "high_vol": {
           "corr": 0.086,
-          "n": 1117
+          "n": 1118
         },
         "low_vol": {
           "corr": 0.036,
@@ -511,24 +511,24 @@
       "note": "use lead_lag; same-day value overlaps hours after the Indian close"
     },
     "sp500": {
-      "n": 2251,
+      "n": 2252,
       "since": "2017-01-04",
       "corr": 0.247,
       "ci95": [
         0.208,
         0.286
       ],
-      "corr_126d": 0.076,
-      "beta_126d": 0.0665,
+      "corr_126d": -0.017,
+      "beta_126d": -0.0138,
       "corr_126d_range_3y": [
         -0.054,
         0.33
       ],
-      "sign_agreement": 0.97,
+      "sign_agreement": 0.96,
       "by_regime": {
         "RISK_NEU": {
           "corr": 0.137,
-          "n": 870
+          "n": 871
         },
         "RISK_OFF": {
           "corr": 0.308,
@@ -542,7 +542,7 @@
       "by_volatility": {
         "high_vol": {
           "corr": 0.275,
-          "n": 1117
+          "n": 1118
         },
         "low_vol": {
           "corr": 0.142,
@@ -575,7 +575,7 @@
       "note": "use lead_lag; same-day value overlaps hours after the Indian close"
     },
     "india_vix_change": {
-      "n": 2415,
+      "n": 2416,
       "since": "2017-01-03",
       "corr": -0.609,
       "ci95": [
@@ -592,7 +592,7 @@
       "by_regime": {
         "RISK_NEU": {
           "corr": -0.6,
-          "n": 931
+          "n": 932
         },
         "RISK_OFF": {
           "corr": -0.643,
@@ -606,7 +606,7 @@
       "by_volatility": {
         "high_vol": {
           "corr": -0.639,
-          "n": 1193
+          "n": 1194
         },
         "low_vol": {
           "corr": -0.463,
@@ -639,10 +639,10 @@
     },
     "fii_cash_net_cr": {
       "label": "insufficient",
-      "n": 11
+      "n": 12
     },
     "fii_idxfut_net_change": {
-      "n": 1319,
+      "n": 1320,
       "since": "2018-01-02",
       "corr": 0.348,
       "ci95": [
@@ -652,14 +652,14 @@
       "corr_126d": 0.381,
       "beta_126d": 0.0,
       "corr_126d_range_3y": [
-        0.204,
+        0.205,
         0.658
       ],
       "sign_agreement": 1.0,
       "by_regime": {
         "RISK_NEU": {
           "corr": 0.446,
-          "n": 486
+          "n": 487
         },
         "RISK_OFF": {
           "corr": 0.308,
@@ -673,7 +673,7 @@
       "by_volatility": {
         "high_vol": {
           "corr": 0.395,
-          "n": 824
+          "n": 825
         },
         "low_vol": {
           "corr": 0.321,
@@ -686,7 +686,7 @@
           "significant": false
         },
         "2": {
-          "corr": 0.07,
+          "corr": 0.071,
           "significant": true
         },
         "3": {
@@ -694,7 +694,7 @@
           "significant": false
         },
         "4": {
-          "corr": -0.032,
+          "corr": -0.033,
           "significant": false
         },
         "5": {
@@ -707,30 +707,28 @@
   },
   "sector_macro_betas": {
     "Automobile and Auto Components": {},
-    "Capital Goods": {
-      "gsec_10y_index": -0.4486
-    },
+    "Capital Goods": {},
     "Chemicals": {},
     "Construction": {},
     "Construction Materials": {},
     "Consumer Durables": {
-      "usdinr": -0.2586
+      "usdinr": -0.243
     },
     "Consumer Services": {},
     "Fast Moving Consumer Goods": {},
     "Financial Services": {
-      "gsec_10y_index": 0.4086
+      "gsec_10y_index": 0.4051
     },
     "Healthcare": {},
     "Information Technology": {
-      "gsec_10y_index": -0.826
+      "gsec_10y_index": -0.8281
     },
     "Media Entertainment & Publication": {},
     "Metals & Mining": {
-      "gold_inr": 0.1181
+      "gold_inr": 0.1195
     },
     "Oil Gas & Consumable Fuels": {
-      "gold_inr": 0.0641
+      "gold_inr": 0.0654
     },
     "Power": {},
     "Realty": {},
@@ -739,24 +737,24 @@
     "Textiles": {}
   },
   "sector_market_beta": {
-    "Automobile and Auto Components": 1.201,
-    "Capital Goods": 1.203,
-    "Chemicals": 1.016,
+    "Automobile and Auto Components": 1.203,
+    "Capital Goods": 1.206,
+    "Chemicals": 1.018,
     "Construction": 1.29,
-    "Construction Materials": 1.157,
-    "Consumer Durables": 1.106,
-    "Consumer Services": 1.057,
+    "Construction Materials": 1.16,
+    "Consumer Durables": 1.107,
+    "Consumer Services": 1.053,
     "Fast Moving Consumer Goods": 0.784,
-    "Financial Services": 1.204,
-    "Healthcare": 0.696,
-    "Information Technology": 0.893,
-    "Media Entertainment & Publication": 0.82,
-    "Metals & Mining": 1.114,
-    "Oil Gas & Consumable Fuels": 0.862,
-    "Power": 1.025,
-    "Realty": 1.478,
+    "Financial Services": 1.202,
+    "Healthcare": 0.697,
+    "Information Technology": 0.892,
+    "Media Entertainment & Publication": 0.823,
+    "Metals & Mining": 1.113,
+    "Oil Gas & Consumable Fuels": 0.861,
+    "Power": 1.023,
+    "Realty": 1.472,
     "Services": 1.23,
-    "Telecommunication": 1.101,
+    "Telecommunication": 1.098,
     "Textiles": 0.882
   },
   "notes": [
