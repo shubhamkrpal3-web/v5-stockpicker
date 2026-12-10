@@ -1,16 +1,16 @@
 {
-  "checked_at": "2026-12-10T07:06:10+00:00",
-  "expected_session": "20261209",
+  "checked_at": "2026-12-10T17:21:42+00:00",
+  "expected_session": "20261210",
   "datasets": {
     "equity_eod": {
-      "status": "FRESH",
+      "status": "STALE",
       "last": "20261209",
-      "lag_sessions": 0
+      "lag_sessions": 1
     },
     "indices": {
-      "status": "FRESH",
+      "status": "STALE",
       "last": "20261209",
-      "lag_sessions": 0
+      "lag_sessions": 1
     },
     "macro": {
       "status": "FRESH",
@@ -18,18 +18,18 @@
       "lag_sessions": 0
     },
     "fno_summary": {
-      "status": "FRESH",
+      "status": "STALE",
       "last": "20261209",
-      "lag_sessions": 0
+      "lag_sessions": 1
     },
     "participant_oi": {
-      "status": "FRESH",
+      "status": "STALE",
       "last": "20261209",
-      "lag_sessions": 0
+      "lag_sessions": 1
     },
     "fii_dii_cash": {
       "status": "FRESH",
-      "last": "20261209",
+      "last": "20261210",
       "lag_sessions": 0
     },
     "corporate_actions": {
