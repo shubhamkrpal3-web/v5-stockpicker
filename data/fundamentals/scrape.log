@@ -3034,3 +3034,16 @@
 [2026-12-11 08:01:00] [550/616] ok=530 fail=20 fetched=17 deferred=0  elapsed=1.2m  ETA=0.1m
 [2026-12-11 08:01:00] [575/616] ok=555 fail=20 fetched=17 deferred=0  elapsed=1.2m  ETA=0.1m
 [2026-12-11 08:01:00] [600/616] ok=580 fail=20 fetched=17 deferred=0  elapsed=1.2m  ETA=0.0m
+[2026-12-12 08:09:33] [25/616] ok=25 fail=0 fetched=25 deferred=0  elapsed=0.9m  ETA=22.1m
+[2026-12-12 08:10:29] [50/616] ok=49 fail=1 fetched=50 deferred=0  elapsed=1.9m  ETA=21.1m
+[2026-12-12 08:11:33] [75/616] ok=73 fail=2 fetched=75 deferred=0  elapsed=2.9m  ETA=21.1m
+[2026-12-12 08:12:32] [100/616] ok=96 fail=4 fetched=100 deferred=0  elapsed=3.9m  ETA=20.2m
+[2026-12-12 08:13:26] [125/616] ok=121 fail=4 fetched=125 deferred=0  elapsed=4.8m  ETA=18.9m
+[2026-12-12 08:14:26] [150/616] ok=145 fail=5 fetched=150 deferred=0  elapsed=5.8m  ETA=18.1m
+[2026-12-12 08:15:24] [175/616] ok=169 fail=6 fetched=175 deferred=0  elapsed=6.8m  ETA=17.1m
+[2026-12-12 08:16:21] [200/616] ok=194 fail=6 fetched=200 deferred=0  elapsed=7.7m  ETA=16.1m
+[2026-12-12 08:17:21] [225/616] ok=219 fail=6 fetched=225 deferred=0  elapsed=8.7m  ETA=15.2m
+[2026-12-12 08:18:32] [250/616] ok=241 fail=9 fetched=250 deferred=0  elapsed=9.9m  ETA=14.5m
+[2026-12-12 08:19:11] GET https://www.screener.in/company/HEG/consolidated/ -> 404 (giving up)
+[2026-12-12 08:19:28] [275/616] ok=265 fail=10 fetched=275 deferred=0  elapsed=10.9m  ETA=13.5m
+[2026-12-12 08:20:28] [300/616] ok=290 fail=10 fetched=300 deferred=0  elapsed=11.9m  ETA=12.5m
