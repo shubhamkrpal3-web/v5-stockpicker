@@ -172,8 +172,9 @@ class Holdings(unittest.TestCase):
     def test_monday_entries_follow_the_swing_ledgers_rules(self):
         self.write_signal()
         mon = date(2026, 12, 14)
-        e = holdings.monday_entries(self.repo, mon, self.between, held={"CCC"}, slots_used=13)
-        self.assertEqual([(x["symbol"], x["qty"]) for x in e], [("BBB", 50), ("AAA", 100)])     # 2 free slots, CCC held
+        e = holdings.monday_entries(self.repo, mon, self.between, held={"CCC"}, slots_used=3)
+        self.assertEqual([(x["symbol"], x["qty"]) for x in e], [("BBB", 50), ("AAA", 100)])     # 2 of 5 free, CCC held
+        self.assertEqual(holdings.monday_entries(self.repo, mon, self.between, held=set(), slots_used=5), [])
         self.assertEqual(holdings.monday_entries(self.repo, date(2026, 12, 15), self.between, set(), 0), [])  # Tuesday
         self.write_signal("20261201")                                                            # too old
         self.assertEqual(holdings.monday_entries(self.repo, mon, self.between, set(), 0), [])

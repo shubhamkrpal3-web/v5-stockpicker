@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 
-SWING_SLOTS = 15                          # paper_trade_manager --max-open-positions (default, as in the workflow)
+SWING_SLOTS = 5                           # paper_trade_manager.MAX_OPEN_POSITIONS (5 from 14 Dec 2026; a test checks)
 SIGNAL_MAX_AGE = 3                        # paper_trade_manager.MAX_SIGNAL_AGE_SESSIONS
 
 

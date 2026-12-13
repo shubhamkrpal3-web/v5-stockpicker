@@ -519,3 +519,15 @@ def holdings_line(rows: pd.DataFrame, max_names: int = 8) -> list[str]:
         else:
             lines.append(f"{LABEL[st]} ({len(g)}): " + ", ".join(g.symbol.tolist()[:max_names]))
     return lines
+
+
+def slots_in_use(pos: pd.DataFrame) -> tuple[int, set]:
+    """(slots used, symbols held) as the ledger counts capacity (portfolio_accounting.Book.slots_used): open, stale
+    and pending share holdings and owed cash considerations use a slot; fractions and dividend receivables do not."""
+    if pos is None or pos.empty or "status" not in pos:
+        return 0, set()
+    kind = (pos["kind"] if "kind" in pos else pd.Series("", index=pos.index)).fillna("").astype(str).replace("", "shares")
+    origin = (pos["origin"] if "origin" in pos else pd.Series("", index=pos.index)).fillna("").astype(str)
+    active = pos["status"].isin(["open", "stale", "pending"])
+    uses = active & ((kind == "shares") | ((kind == "cash") & ~origin.str.startswith("dividend:")))
+    return int(uses.sum()), set(pos.loc[uses, "symbol"].astype(str).str.upper())

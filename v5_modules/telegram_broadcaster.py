@@ -148,9 +148,12 @@ def build_weekly_signal(
     portfolio_target: float = 1.0,
     equity_log_path: Optional[str] = None,
     now: Optional[pd.Timestamp] = None,
+    max_positions: Optional[int] = None,
 ) -> str:
     """Build the Monday-morning new-entries/holds/exits broadcast. YTD and drawdown come from the equity log
-    unless given; the signal's own close date is shown, with a warning when it is stale."""
+    unless given; the signal's own close date is shown, with a warning when it is stale. New entries are the ones
+    the paper ledger will open: highest confidence first, held names skipped, up to its free slots (max_positions,
+    default paper_trade_manager.MAX_OPEN_POSITIONS), each with its rupee risk and Zerodha delivery costs."""
     df = pd.read_csv(portfolio_path)
     df.columns = [c.upper() for c in df.columns]
     now = now if now is not None else pd.Timestamp.now()
@@ -194,19 +197,7 @@ def build_weekly_signal(
 
     new_entries = df[df.get("ACTION", "ENTER") == "ENTER"] if "ACTION" in df.columns else df
     if len(new_entries):
-        lines.append(f"*NEW ENTRIES ({len(new_entries)}):*")
-        # Show ALL picks. Telegram allows 4096 chars/msg; 15 picks ~ 1200 chars — well under.
-        for i, r in enumerate(new_entries.itertuples(), 1):
-            sym = getattr(r, "SYMBOL", "?")
-            close = getattr(r, "CLOSE", 0)
-            conv = getattr(r, "CONFIDENCE", 7.0)
-            stop = getattr(r, "STOP_PRICE", close * 0.97)
-            size_inr = getattr(r, "SIZE_INR", 2000)
-            band = _conviction_band(conv)
-            lines.append(
-                f"{i}. `{sym}`  Conv {conv:.1f}  Entry@open ₹{close:.1f}  "
-                f"Stop ₹{stop:.1f}  Size {_fmt_inr(size_inr)} ({band})"
-            )
+        lines += _entry_lines(new_entries, positions_path, max_positions)
         lines.append("")
 
     if positions_path and Path(positions_path).exists():
@@ -221,6 +212,42 @@ def build_weekly_signal(
 
     lines.append("_Disclaimer: Educational signal. Not investment advice. Execute at your discretion._")
     return "\n".join(lines)
+
+
+def _entry_lines(picks: pd.DataFrame, positions_path: Optional[str], max_positions: Optional[int]) -> list[str]:
+    """The entries the swing ledger opens at the open, by its own rules, with risk and costs per trade."""
+    import ledger_view
+    import zerodha_charges as zc
+    if max_positions is None:
+        from paper_trade_manager import MAX_OPEN_POSITIONS
+        max_positions = MAX_OPEN_POSITIONS
+    pos = pd.read_csv(positions_path, low_memory=False) if positions_path and Path(positions_path).exists() else None
+    slots, held = ledger_view.slots_in_use(pos)
+    free = max(max_positions - slots, 0)
+    if "CONFIDENCE" in picks.columns:
+        picks = picks.sort_values("CONFIDENCE", ascending=False)
+    fresh = [r for r in picks.itertuples() if str(getattr(r, "SYMBOL", "")).upper() not in held]
+    buys, rest = fresh[:free], fresh[free:]
+    lines = [f"*NEW ENTRIES ({len(buys)})*: at most {max_positions} positions, highest confidence first; "
+             f"{slots} held, {free} free"]
+    for i, r in enumerate(buys, 1):
+        close = float(getattr(r, "CLOSE", 0) or 0)
+        stop = float(getattr(r, "STOP_PRICE", close * 0.97) or close * 0.97)
+        qty = int(float(getattr(r, "SIZE_INR", 0) or 0) / close) if close else 0
+        risk = qty * (close - stop)
+        costs = zc.round_trip(qty, close, stop, "CNC") + zc.slippage_inr(qty * close) + zc.slippage_inr(qty * stop)
+        lines.append(f"{i}. `{r.SYMBOL}`  Conf {float(getattr(r, 'CONFIDENCE', 0) or 0):.1f}  Buy {qty} at the open "
+                     f"(signal close ₹{close:,.1f}, {_fmt_inr(qty * close)})")
+        lines.append(f"    Stop ₹{stop:,.1f} ({(stop / close - 1) * 100 if close else 0:.1f}%): if hit, lose ₹{risk:,.0f} "
+                     f"+ ₹{costs:,.0f} charges and slippage")
+    if buys:
+        lines.append("_Exit: the stop trails 4×ATR below the highest close and is never lowered. Charges: Zerodha "
+                     "delivery (STT 0.1% each side, stamp, exchange, GST, DP ₹15.93 on the sale)._")
+    elif slots >= max_positions:
+        lines.append(f"None this week: all {max_positions} slots are in use.")
+    if rest:
+        lines.append("_Next in line if a slot frees up: " + ", ".join(f"`{r.SYMBOL}`" for r in rest[:3]) + "_")
+    return lines
 
 
 def build_daily_exit(positions_path: str, realized_path: Optional[str] = None,
@@ -300,6 +327,8 @@ def main():
         default=None,
         help="Path to telegram_creds.txt (BOT_TOKEN=xxx CHAT_ID=yyy)",
     )
+    ap.add_argument("--max-positions", type=int, default=None,
+                    help="swing ledger capacity (default paper_trade_manager.MAX_OPEN_POSITIONS)")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -318,6 +347,7 @@ def main():
             ytd_pct=args.ytd,
             dd_from_peak_pct=args.dd,
             equity_log_path=args.equity_log,
+            max_positions=args.max_positions,
         )
     elif args.type == "daily_exit":
         # V5 Daily Exit Check: never sends exit details and never writes the marker (see build_daily_exit)

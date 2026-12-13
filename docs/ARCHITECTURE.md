@@ -237,6 +237,14 @@ Stops are planned controls, not guaranteed execution prices. Gaps, halts, thin
 order books, and rejected or partial orders can make the realised loss exceed
 the planned amount.
 
+## Swing ledger capacity
+
+From the 14 Dec 2026 session the swing paper ledger holds at most 5 positions (`MAX_OPEN_POSITIONS` in
+`paper_trade_manager.py`; 15 before), the owner's decision to keep only the highest-confidence picks. Holdings
+above the cap are not sold; no new position opens until fewer than 5 are held, and entries still take the signal's
+highest confidence first. The Monday message lists only the entries that fit, each with its share count, stop,
+rupee loss if stopped, and Zerodha delivery charges plus slippage (`zerodha_charges.py`).
+
 ## Monthly V5 paper account
 
 Since 30 Nov 2026 a second paper account runs beside the V5 swing ledger. It holds V5's own picks for a month

@@ -122,6 +122,10 @@ COST_MODEL_FROM = "20260903"
 # A signal is computed at a close before the entry session, normally the previous one (Friday's close for a
 # Monday entry; 1 session). Up to 3 sessions covers a failed Friday refresh or a holiday; older files are refused.
 MAX_SIGNAL_AGE_SESSIONS = 3
+# Capacity (open, stale and pending holdings). 15 until 13 Dec 2026; 5 from the 14 Dec 2026 session, the owner's
+# decision: hold only the highest-confidence picks. Holdings above the cap are not sold; no new position opens until
+# fewer than 5 are held. Entries take the signal's highest confidence first (unchanged).
+MAX_OPEN_POSITIONS = 5
 TODAY_RULES = (("00000000", 4.0, None, None),)        # counterfactual only: today's rules on every date
 COUNTERFACTUAL_LABEL = ("COUNTERFACTUAL: today's exit rules and fees applied to earlier dates - not what the paper "
                         "ledger did; never written to a ledger")
@@ -749,7 +753,7 @@ def main():
                     help="Day-of-week when new positions are opened. mon/tue/wed/thu/fri or 'any' for daily")
     ap.add_argument("--max-holding-days", type=int, default=0,
                     help="Time stop in sessions held. 0 = disabled (recommended).")
-    ap.add_argument("--max-open-positions", type=int, default=15,
+    ap.add_argument("--max-open-positions", type=int, default=MAX_OPEN_POSITIONS,
                     help="Capacity across open, pending and stale holdings.")
     ap.add_argument("--max-signal-age-sessions", type=int, default=MAX_SIGNAL_AGE_SESSIONS,
                     help="No entries from a signal file older than this many sessions at the entry session.")
