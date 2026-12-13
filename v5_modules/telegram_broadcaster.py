@@ -58,15 +58,16 @@ def _load_creds(creds_path: Optional[str] = None) -> tuple[str, str]:
 
 
 def send(text: str, creds_path: Optional[str] = None, parse_mode: str = "Markdown",
-         retries: int = 3, timeout: float = 20) -> dict:
+         retries: int = 3, timeout: float = 20, token: Optional[str] = None, chat_id: Optional[str] = None) -> dict:
     """Send a message to Telegram. Returns the API response.
 
     A transport failure (timeout, connection error) or a gateway/rate-limit status (5xx, 429) is retried with a
     short back-off. After the last attempt the failure is RETURNED as {"ok": False, ...} rather than raised, so an
     api.telegram.org outage never fails the run that produced the message: callers log the response, and the
     exit-report marker keeps the unsent report pending for the next run (2026-11-13: a Telegram read timeout
-    failed the daily refresh before its data commit). Missing credentials still raise: that is a setup error."""
-    token, chat = _load_creds(creds_path)
+    failed the daily refresh before its data commit). Missing credentials still raise: that is a setup error.
+    token and chat_id, when both are given, replace the environment's (the live desk writes to a private chat)."""
+    token, chat = (token, chat_id) if token and chat_id else _load_creds(creds_path)
     url = f"https://api.telegram.org/bot{token}/sendMessage"
     payload = {"chat_id": chat, "text": text, "parse_mode": parse_mode, "disable_web_page_preview": True}
     last: dict = {"ok": False, "error": "not attempted"}

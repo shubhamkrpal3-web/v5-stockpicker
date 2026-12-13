@@ -1,0 +1,16 @@
+[Unit]
+Description=V5 live desk (market-hours monitoring; never places orders)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=__USER__
+WorkingDirectory=__DIR__
+EnvironmentFile=__HOME__/.v5_live_desk.env
+Environment=PYTHONUTF8=1
+ExecStart=__DIR__/.venv/bin/python -m live_desk.run
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

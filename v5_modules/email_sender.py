@@ -95,7 +95,17 @@ def main():
     ap.add_argument("--attach", default=None)
     ap.add_argument("--from-addr", default=None)
     ap.add_argument("--to-addr", default=None)
+    ap.add_argument("--once-per-session", default=None, metavar="EQUITY_LOG",
+                    help="send only if the ledger's latest session (last DATE in this equity log) was not emailed "
+                         "before; the session sent is recorded in last_email_session.txt next to the log")
     args = ap.parse_args()
+
+    session, marker = None, None
+    if args.once_per_session:
+        session, marker = latest_session(args.once_per_session)
+        if session and marker.exists() and marker.read_text(encoding="utf-8").strip() == session:
+            print(f"[INFO] the report for ledger session {session} was emailed already; nothing sent")
+            return
 
     body = args.body
     if args.body_file:
@@ -106,6 +116,18 @@ def main():
             print(f"[WARN] --body-file {p} missing or empty; falling back to --body")
 
     send_email(args.subject, body, args.attach, args.from_addr, args.to_addr)
+    if session and marker:
+        marker.write_text(session + "\n", encoding="utf-8")
+
+
+def latest_session(equity_log: str) -> tuple[str | None, Path]:
+    """(the ledger's latest session date, the marker file recording the last session emailed)."""
+    p = Path(equity_log)
+    marker = p.parent / "last_email_session.txt"
+    if not p.exists():
+        return None, marker
+    lines = [ln for ln in p.read_text(encoding="utf-8").splitlines()[1:] if ln.strip()]
+    return (lines[-1].split(",", 1)[0].strip() if lines else None), marker
 
 
 if __name__ == "__main__":

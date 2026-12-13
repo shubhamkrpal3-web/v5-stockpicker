@@ -155,9 +155,8 @@ class ScheduledAlerts(unittest.TestCase):
         for part in ("V5 PAPER EXITS", "HINDALCO", "TCS", "Cash settled (2)", "Needs attention (2)", "catch-up"):
             self.assertIn(part, sent[0])
         self.assertEqual(er.read_marker(self.marker), "20261005")
-        sent = self.run_main(ds, argv)                                          # same run again: heartbeat only
-        self.assertIn("No new ledger session since the last report", sent[0])
-        self.assertNotIn("HINDALCO", sent[0])
+        sent = self.run_main(ds, argv)              # the same ledger run again (an on-time start, then GitHub's
+        self.assertEqual(sent, [])                  # late schedule): already reported, so nothing is sent twice
 
     def test_failed_send_does_not_record_the_run(self):
         import daily_status_broadcaster as ds

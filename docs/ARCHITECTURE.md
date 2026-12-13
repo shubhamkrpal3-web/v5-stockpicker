@@ -45,6 +45,7 @@ rules) and broker review before any of this code is used that way.
 | `v5_modules/corporate_actions.py` | Split/bonus adjustment used by everything |
 | `v5_modules/monthly_strategy.py` | Monthly V5 portfolio: universe, quality gate, V5 score, 20 names with a top-40 buffer |
 | `v5_modules/monthly_paper.py` | Monthly V5 paper account (nightly; files in `data/live_signals/monthly/`) |
+| `live_desk/` | Live desk: market-hours monitoring with Zerodha quotes and Telegram; never places orders (`docs/LIVE_DESK.md`) |
 
 ## Session schedule
 
@@ -251,6 +252,9 @@ instead of trading them weekly with stops, which tested better (evidence and cav
   value away from it; whole shares only, so a stock whose single share costs more than a position is skipped and its
   share goes to the others. No stops. Corporate actions, stale holdings and costs follow `portfolio_accounting.Book`
   and `realistic_cost_model.py`, as in the swing ledger.
+- **Month-end night:** when the session just processed is the month's last trading day (NSE holiday calendar), the
+  target is set that night from that close (`state.json` "frozen", `next_target.csv`, a Telegram message), and the
+  next session's rebalance trades exactly that list; the live desk shows its share counts during the day.
 - **Fail-closed:** if a month-end target cannot be computed (missing prices or fundamentals, fewer than 400
   eligible stocks, fewer than 20 passing the gate) nothing is traded; the next sessions of the month retry with the
   same month-end data, up to five, then the month is skipped with the holdings kept. Telegram reports each

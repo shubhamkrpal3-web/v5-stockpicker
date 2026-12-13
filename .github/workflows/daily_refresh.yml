@@ -217,7 +217,8 @@ jobs:
               --subject "V5 Daily Report — $(date -u +%a\ %d\ %b\ %Y)" \
               --body-file /tmp/email_body.txt \
               --body "Attached: open positions with current MTM, equity curve, closed trades, today's signal. This is the latest snapshot — same file is updated daily." \
-              --attach "V5_Live_Tracker.xlsx"
+              --attach "V5_Live_Tracker.xlsx" \
+              --once-per-session data/live_signals/equity_log.csv
           else
             echo "V5_Live_Tracker.xlsx not generated — skipping email."
           fi

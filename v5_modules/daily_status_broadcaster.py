@@ -52,6 +52,11 @@ def main():
     marker = args.exit_marker or exit_report.marker_path(args.positions)
     rep = exit_report.collect_paths(args.realized, args.positions, args.equity_log, marker)
     has_events = bool(rep and rep.get("has_events"))
+    if rep and rep["window"]["already_reported"] and not has_events:
+        # A second run for the same ledger session (the live desk starts the job on time and GitHub's late schedule
+        # runs it again): it was reported already, so nothing is sent twice.
+        print("Nothing new since the last report (this ledger run was already reported): no message sent.")
+        return
 
     # Load equity & positions
     nav = day_pnl = realized_total = invested_capital = 0.0

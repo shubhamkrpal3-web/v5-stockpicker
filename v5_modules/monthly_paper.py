@@ -179,8 +179,26 @@ def rebalance(book: Book, d: str, names: list, bar, buys: list, skipped: list) -
                      "COST": h.cost_basis - h.qty * px, "REASON": "ROUND_TO_NEAREST_SHARE", "PNL": None, "HID": h.hid})
 
 
-def run(args, market=None, wide=None, fundamentals=None) -> dict:
-    """One run. `market(since)`, `wide(last_session)` and `fundamentals()` may be injected (tests)."""
+def last_session_of_month(d: str, is_trading_day) -> bool:
+    """True when no trading day follows session d (YYYYMMDD) in its month (NSE holiday calendar)."""
+    day = pd.Timestamp(d).date()
+    nxt = day + pd.Timedelta(days=1)
+    while nxt.month == day.month:
+        if is_trading_day(nxt):
+            return False
+        nxt += pd.Timedelta(days=1)
+    return True
+
+
+def _nse_trading_day():
+    sys.path.insert(0, str(ROOT))
+    from research_system.data.calendar import is_trading_day
+    return is_trading_day
+
+
+def run(args, market=None, wide=None, fundamentals=None, is_trading_day=None) -> dict:
+    """One run. `market(since)`, `wide(last_session)`, `fundamentals()` and `is_trading_day(date)` may be injected
+    (tests)."""
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     state = load_state(out / "state.json", args.capital, args.inception)
@@ -219,7 +237,19 @@ def run(args, market=None, wide=None, fundamentals=None) -> dict:
     book.tag = "M"
     prev = {s: sessions[i - 1] for i, s in enumerate(sessions) if i > 0}
     pending = state.get("pending")
+    trading_day = is_trading_day or _nse_trading_day()
     W, fdf = None, None
+
+    def target_at(month_end: str):
+        nonlocal W, fdf
+        if W is None:
+            W = wide(sessions[-1]) if wide is not None else _wide(Path(args.master), Path(args.history_dir), ca_path, sessions[-1])
+            fdf = fundamentals() if fundamentals is not None else _fundamentals(Path(args.fundamentals))
+        names, detail, counts = compute_target(pd.Timestamp(month_end), W, fdf, state.get("target", []))
+        # the universe, so the nightly fundamentals refresh covers every stock the gate looks at
+        (out / "universe_symbols.txt").write_text("\n".join(counts.pop("universe_list")) + "\n", encoding="utf-8")
+        return names, detail, counts
+
     equity_rows, buy_rows, target_rows = [], [], []
     for d in todo:
         p = prev.get(d)
@@ -230,12 +260,12 @@ def run(args, market=None, wide=None, fundamentals=None) -> dict:
         book.check_exits(d)
         if pending and d[:6] == pending["first_session"][:6]:
             try:
-                if W is None:
-                    W = wide(sessions[-1]) if wide is not None else _wide(Path(args.master), Path(args.history_dir), ca_path, sessions[-1])
-                    fdf = fundamentals() if fundamentals is not None else _fundamentals(Path(args.fundamentals))
-                names, detail, counts = compute_target(pd.Timestamp(pending["month_end"]), W, fdf, state.get("target", []))
-                # the universe, so the nightly fundamentals refresh covers every stock the gate looks at
-                (out / "universe_symbols.txt").write_text("\n".join(counts.pop("universe_list")) + "\n", encoding="utf-8")
+                frozen = state.get("frozen")
+                if frozen and frozen["month_end"] == pending["month_end"]:
+                    # set on the month-end night from the same closes (and shown by the live desk during the day)
+                    names, detail, counts = frozen["names"], pd.DataFrame(frozen["detail"]), dict(frozen["counts"])
+                else:
+                    names, detail, counts = target_at(pending["month_end"])
                 buys, skipped = [], []
                 n_before = len(book.trades)
                 rebalance(book, d, names, bar, buys, skipped)
@@ -250,6 +280,8 @@ def run(args, market=None, wide=None, fundamentals=None) -> dict:
                                          "topped_up": [r["SYMBOL"] for r in buys if r["REASON"] == "TOP_UP_TO_EQUAL_WEIGHT"],
                                          "skipped": skipped}
                 pending = None
+                state["frozen"] = None
+                (out / "next_target.csv").unlink(missing_ok=True)
             except TargetError as e:
                 pending["attempts"] += 1
                 last_try = pending["attempts"] >= MAX_ATTEMPTS
@@ -259,6 +291,19 @@ def run(args, market=None, wide=None, fundamentals=None) -> dict:
                 if last_try:
                     pending = None
         book.end_of_day(d)
+        if last_session_of_month(d, trading_day) and not (state.get("frozen") or {}).get("month_end") == d:
+            # Set next month's target tonight, from this month-end close: the live desk shows the trade list during
+            # tomorrow's session and the rebalance at tomorrow's close uses exactly this list. If it cannot be
+            # computed now, the rebalance session computes (and retries) it as before.
+            try:
+                names, detail, counts = target_at(d)
+                state["frozen"] = {"month_end": d, "names": names, "detail": detail.to_dict("records"),
+                                   "counts": counts, "set_on": run_on}
+                detail.assign(MONTH_END=d, SET_ON=run_on).to_csv(out / "next_target.csv", index=False)
+                summary["frozen"] = {"month_end": d, "names": names,
+                                     "held": sorted({h.symbol for h in book.active() if h.kind == "shares"})}
+            except TargetError as e:
+                book.log.append({"date": d, "hid": "", "symbol": "", "event": f"month-end target not set yet: {e}"})
         comp = book.value(d)
         equity_rows.append({"DATE": d, "EQUITY": round(comp["equity"], 2), "CASH": round(comp["cash"], 2),
                             "INVESTED": round(comp["open_mtm"], 2), "N_OPEN": comp["n_open"],
@@ -325,6 +370,8 @@ def _write_status(out: Path, state: dict, summary: dict, last_eq: dict | None) -
     status.update({"last_session": state["last_session"], "inception": state["inception"],
                    "holdings": len({h["symbol"] for h in state["holdings"] if h.get("kind") == "shares"}),
                    "pending_retry": state.get("pending")})
+    if state.get("frozen"):
+        status["next_target"] = {"month_end": state["frozen"]["month_end"], "names": state["frozen"]["names"]}
     if last_eq is None and (out / "equity_log.csv").exists():
         log = pd.read_csv(out / "equity_log.csv")
         last_eq = log.iloc[-1].to_dict() if len(log) else None
@@ -341,7 +388,24 @@ def _md(s: str) -> str:
 
 
 def message(summary: dict, out: Path) -> str | None:
-    """The Telegram message for a run that rebalanced or failed to; None otherwise."""
+    """The Telegram message for a run that rebalanced, failed to, or set next month's target; None otherwise."""
+    parts = [m for m in (_rebalance_message(summary, out), _frozen_message(summary)) if m]
+    return "\n\n".join(parts) if parts else None
+
+
+def _frozen_message(summary: dict) -> str | None:
+    f = summary.get("frozen")
+    if not f:
+        return None
+    held, names = set(f["held"]), list(f["names"])
+    return (f"*Monthly V5*: next month's 20 stocks are set from the {_iso(f['month_end'])} close. The account "
+            "rebalances at the close of the next trading session; the live desk sends the share counts that afternoon.\n"
+            f"In: {_md(', '.join(s for s in names if s not in held)) or 'none'}\n"
+            f"Out: {_md(', '.join(sorted(held - set(names)))) or 'none'}\n"
+            f"Kept: {len([s for s in names if s in held])}")
+
+
+def _rebalance_message(summary: dict, out: Path) -> str | None:
     st = json.loads((out / "status.json").read_text(encoding="utf-8"))
     eq = f"Equity Rs {st['equity']:,.0f} ({st['return_pct']:+.2f}% since {_iso(st['inception'])})" if "equity" in st else ""
     if summary.get("rebalanced"):

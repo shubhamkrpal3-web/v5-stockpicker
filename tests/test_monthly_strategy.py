@@ -223,7 +223,31 @@ class PaperAccount(unittest.TestCase):
     def run_until(self, last, fdf=None):
         C, TV = self.C.loc[:last], self.TV.loc[:last]
         f = fdf if fdf is not None else fundamentals(self.C.columns)
-        return mp.run(self.args, market=market_of(C, TV), wide=lambda d: wide_of(C, TV), fundamentals=lambda: f)
+        return mp.run(self.args, market=market_of(C, TV), wide=lambda d: wide_of(C, TV), fundamentals=lambda: f,
+                      is_trading_day=lambda day: day.weekday() < 5)          # the synthetic calendar: weekdays
+
+    def test_month_end_night_sets_next_months_target_and_the_rebalance_uses_it(self):
+        s = self.run_until("2026-12-31")
+        self.assertEqual(s["frozen"]["month_end"], "20261231")
+        nxt = pd.read_csv(self.out / "next_target.csv")
+        self.assertEqual(len(nxt), 20)
+        self.assertEqual(set(nxt["MONTH_END"].astype(str)), {"20261231"})
+        frozen = json.loads((self.out / "state.json").read_text())["frozen"]["names"]
+        self.assertEqual(list(nxt["SYMBOL"]), frozen)
+        self.assertIn("next month's 20 stocks are set", mp.message(s, self.out))
+        # the fundamentals change before the rebalance: the list set on the month-end night is still the one traded
+        changed = fundamentals(self.C.columns, fail=set(frozen[:5]))
+        s = self.run_until("2027-01-08", fdf=changed)
+        self.assertEqual(s["rebalanced"]["month_end"], "20261231")
+        self.assertEqual(json.loads((self.out / "state.json").read_text())["target"], frozen)
+        self.assertFalse((self.out / "next_target.csv").exists())
+        self.assertIsNone(json.loads((self.out / "state.json").read_text())["frozen"])
+
+    def test_the_month_end_respects_exchange_holidays(self):
+        weekdays_but_31st = lambda day: day.weekday() < 5 and str(day) != "2026-12-31"   # noqa: E731
+        self.assertTrue(mp.last_session_of_month("20261230", weekdays_but_31st))
+        self.assertFalse(mp.last_session_of_month("20261230", lambda day: day.weekday() < 5))
+        self.assertTrue(mp.last_session_of_month("20261231", lambda day: day.weekday() < 5))
 
     def test_first_rebalance_is_at_the_close_after_the_month_end_with_the_month_end_target(self):
         s = self.run_until("2026-12-04")
