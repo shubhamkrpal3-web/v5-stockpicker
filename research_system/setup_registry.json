@@ -73,9 +73,9 @@
       "p90_days": 69.0
     },
     "oos": {
-      "n": 24,
-      "mean_ret": -0.008217979924498728,
-      "win_rate": 0.3333333333333333,
+      "n": 27,
+      "mean_ret": -0.012883124366066786,
+      "win_rate": 0.2962962962962963,
       "note": "live outcomes from the audit log"
     },
     "caveats": [
