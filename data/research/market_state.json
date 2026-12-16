@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-15",
-  "built_at": "2026-12-15T13:28:32+00:00",
+  "built_at": "2026-12-16T08:10:16+00:00",
   "broad": {
     "index_source": "NSE Nifty 500",
     "regime": "RISK_NEU",
@@ -18,9 +18,9 @@
     },
     "breadth_above_50dma": 0.4738372093023256,
     "liquidity_turnover_vs_120d": 1.026157161940305,
-    "risk_appetite_z": 0.442,
+    "risk_appetite_z": 0.319,
     "risk_appetite_components": {
-      "inr_strength_20d": 1.646,
+      "inr_strength_20d": 1.277,
       "fii_index_futures_long_share": -0.451,
       "breadth": 0.132
     },
@@ -200,7 +200,7 @@
         0.063
       ],
       "corr_126d": 0.089,
-      "beta_126d": 0.0402,
+      "beta_126d": 0.04,
       "corr_126d_range_3y": [
         -0.254,
         0.29
@@ -326,8 +326,8 @@
         -0.143,
         -0.064
       ],
-      "corr_126d": -0.016,
-      "beta_126d": -0.0246,
+      "corr_126d": -0.017,
+      "beta_126d": -0.0253,
       "corr_126d_range_3y": [
         -0.442,
         0.278
@@ -390,8 +390,8 @@
         0.016,
         0.099
       ],
-      "corr_126d": -0.261,
-      "beta_126d": -0.0606,
+      "corr_126d": -0.262,
+      "beta_126d": -0.0608,
       "corr_126d_range_3y": [
         -0.409,
         0.154
@@ -447,14 +447,14 @@
       "note": "use lead_lag; same-day value overlaps hours after the Indian close"
     },
     "us10y_bp": {
-      "n": 2256,
+      "n": 2257,
       "since": "2017-01-04",
       "corr": 0.067,
       "ci95": [
         0.026,
         0.108
       ],
-      "corr_126d": -0.209,
+      "corr_126d": -0.21,
       "beta_126d": -0.0003,
       "corr_126d_range_3y": [
         -0.211,
@@ -464,7 +464,7 @@
       "by_regime": {
         "RISK_NEU": {
           "corr": -0.011,
-          "n": 875
+          "n": 876
         },
         "RISK_OFF": {
           "corr": 0.136,
@@ -478,7 +478,7 @@
       "by_volatility": {
         "high_vol": {
           "corr": 0.086,
-          "n": 1122
+          "n": 1123
         },
         "low_vol": {
           "corr": 0.036,
@@ -511,15 +511,15 @@
       "note": "use lead_lag; same-day value overlaps hours after the Indian close"
     },
     "sp500": {
-      "n": 2256,
+      "n": 2257,
       "since": "2017-01-04",
       "corr": 0.248,
       "ci95": [
         0.209,
         0.286
       ],
-      "corr_126d": 0.007,
-      "beta_126d": 0.0055,
+      "corr_126d": 0.008,
+      "beta_126d": 0.0057,
       "corr_126d_range_3y": [
         -0.054,
         0.33
@@ -528,7 +528,7 @@
       "by_regime": {
         "RISK_NEU": {
           "corr": 0.139,
-          "n": 875
+          "n": 876
         },
         "RISK_OFF": {
           "corr": 0.308,
@@ -542,7 +542,7 @@
       "by_volatility": {
         "high_vol": {
           "corr": 0.276,
-          "n": 1122
+          "n": 1123
         },
         "low_vol": {
           "corr": 0.142,
