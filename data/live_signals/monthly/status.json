@@ -1,16 +1,16 @@
 {
- "run_on_utc": "2026-12-16",
+ "run_on_utc": "2026-12-17",
  "rules": "monthly-v5 (monthly_strategy.py, 2026-11-28)",
  "processed": [
-  "20261216"
+  "20261217"
  ],
  "rebalanced": null,
  "failure": null,
- "last_session": "20261216",
+ "last_session": "20261217",
  "inception": "20261130",
  "holdings": 19,
  "pending_retry": null,
- "equity": 199329.36,
- "return_pct": -0.335,
- "equity_date": "20261216"
+ "equity": 200509.61,
+ "return_pct": 0.255,
+ "equity_date": "20261217"
 }
